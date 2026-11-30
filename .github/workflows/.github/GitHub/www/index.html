@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- 0. SPLASH SCREEN -->
+  <!-- SPLASH -->
   <div id="splash" onclick="this.style.display='none'">
     <svg class="s-logo" viewBox="0 0 120 120" fill="none">
       <defs>
@@ -21,11 +21,11 @@
       <path d="M76 70 L58 96 C50 107 32 102 35 88 L42 70" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
     </svg>
     <div class="s-txt">CodeReel Studio</div>
-    <div class="s-sub">PRO ARCHITECTURE • V5.0</div>
+    <div class="s-sub">V5 PRO EDITION</div>
     <div class="s-bar"><div class="s-fill"></div></div>
   </div>
 
-  <!-- 1. HOME DASHBOARD -->
+  <!-- 1. HOME SCREEN -->
   <div id="homeScreen" class="screen active">
     <div class="home-hero">
       <div class="home-top">
@@ -79,7 +79,7 @@
     </div>
   </div>
 
-  <!-- 2. NEW PROJECT BOTTOM SHEET -->
+  <!-- 2. NEW PROJECT SHEET -->
   <div id="sheetBackdrop" onclick="if(event.target===this) closeProjectSheet()">
     <div class="sheet">
       <div class="sheet-tabs">
@@ -95,17 +95,7 @@
       </div>
       <div class="sheet-row">
         <label>Resolution</label>
-        <select class="sheet-select" id="newRes">
-          <option value="1">1080p (FHD)</option>
-          <option value="0.75">720p (HD)</option>
-        </select>
-      </div>
-      <div class="sheet-row">
-        <label>Frame Rate</label>
-        <select class="sheet-select" id="newFps">
-          <option value="60">60 fps</option>
-          <option value="30">30 fps</option>
-        </select>
+        <select class="sheet-select" id="newRes"><option value="1">1080p (FHD)</option><option value="0.75">720p (HD)</option></select>
       </div>
       <div class="sheet-row">
         <label>Camera Style</label>
@@ -122,20 +112,17 @@
     </div>
   </div>
 
-  <!-- 3. PRO DARK EDITOR -->
+  <!-- 3. EDITOR SCREEN -->
   <div id="editorScreen" class="screen">
     <div class="ed-top">
       <button class="ed-close" onclick="goHome()">✕</button>
       <div class="ed-right">
         <button class="pill-dark" id="ratioPill" onclick="cycleRatio()">9:16</button>
-        <button class="pill-dark" id="fpsPill">60fps</button>
         <button class="btn-export" id="exportBtn" onclick="exportVideo()">Export</button>
       </div>
     </div>
 
-    <div class="ed-stage">
-      <canvas id="cv" width="540" height="960"></canvas>
-    </div>
+    <div class="ed-stage"><canvas id="cv" width="540" height="960"></canvas></div>
 
     <div class="ed-transport">
       <button class="play-icon" id="playBtn" onclick="togglePlay()">▶</button>
@@ -170,30 +157,16 @@
     <!-- DRAWERS -->
     <div class="drawer" id="drawer-edit">
       <div class="d-head"><span id="editTitle">Trim & Text (S1)</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
-      <div>
-        <span class="d-lbl">Scene Duration (Trim): <b id="durVal">5.0s</b></span>
-        <input type="range" id="trimDur" min="1" max="20" step="0.5" value="5" oninput="updateSceneDur(this.value)" />
-      </div>
+      <div><span class="d-lbl">Scene Duration: <b id="durVal">5.0s</b></span><input type="range" id="trimDur" min="1" max="20" step="0.5" value="5" oninput="updateSceneDur(this.value)" /></div>
       <div class="d-row">
-        <input type="text" class="d-input" id="scText" placeholder="Main Heading Text" oninput="updateSceneText()" />
-        <input type="text" class="d-input" id="scSub" placeholder="Subtitle / Lyrics" oninput="updateSceneText()" />
-      </div>
-      <div class="d-row">
-        <select class="d-select" id="textPos" onchange="updateTextStyle()">
-          <option value="center">Text: Center</option>
-          <option value="top">Text: Top</option>
-          <option value="bottom">Text: Bottom</option>
-        </select>
-        <input type="color" id="textColor" value="#ffffff" onchange="updateTextStyle()" style="height:36px; border:none; background:none;" />
+        <input type="text" class="d-input" id="scText" placeholder="Heading Text" oninput="updateSceneText()" />
+        <input type="text" class="d-input" id="scSub" placeholder="Subtitle" oninput="updateSceneText()" />
       </div>
     </div>
 
     <div class="drawer" id="drawer-speed">
       <div class="d-head"><span>Slow Motion & Speed</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
-      <div>
-        <span class="d-lbl">Playback Speed: <b id="speedVal">1.0x</b></span>
-        <input type="range" id="speedSlider" min="0.25" max="3.0" step="0.25" value="1.0" oninput="updateSpeed(this.value)" />
-      </div>
+      <div><span class="d-lbl">Speed: <b id="speedVal">1.0x</b></span><input type="range" id="speedSlider" min="0.25" max="3.0" step="0.25" value="1.0" oninput="updateSpeed(this.value)" /></div>
       <div class="d-row">
         <button class="d-btn" onclick="updateSpeed(0.25)">0.25x</button>
         <button class="d-btn" onclick="updateSpeed(0.5)">0.5x Slow</button>
@@ -205,93 +178,57 @@
     <div class="drawer" id="drawer-anim">
       <div class="d-head"><span>Animations & Transitions</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <div>
-          <span class="d-lbl">Camera Animation</span>
-          <select class="d-select" id="scAnim" onchange="updateAnimTrans()">
-            <option value="none">None (Pure 2D)</option>
-            <option value="parallax">3D Parallax</option>
-            <option value="zoom_in">Slow Zoom In</option>
-            <option value="zoom_out">Zoom Out</option>
-            <option value="pan_left">Pan Left</option>
-            <option value="pan_right">Pan Right</option>
-          </select>
-        </div>
-        <div>
-          <span class="d-lbl">In-Transition</span>
-          <select class="d-select" id="scTrans" onchange="updateAnimTrans()">
-            <option value="none">Hard Cut</option>
-            <option value="flash">White Flash</option>
-            <option value="fade">Fade Black</option>
-            <option value="zoom_pop">Zoom Pop</option>
-            <option value="shake">Beat Shake</option>
-            <option value="slide_up">Slide Up</option>
-          </select>
-        </div>
+        <select class="d-select" id="scAnim" onchange="updateAnimTrans()">
+          <option value="none">Anim: Pure 2D</option><option value="parallax">3D Parallax</option>
+          <option value="zoom_in">Slow Zoom In</option><option value="zoom_out">Zoom Out</option><option value="pan_left">Pan Left</option>
+        </select>
+        <select class="d-select" id="scTrans" onchange="updateAnimTrans()">
+          <option value="none">Trans: Cut</option><option value="flash">White Flash</option>
+          <option value="fade">Fade Black</option><option value="zoom_pop">Zoom Pop</option><option value="shake">Beat Shake</option>
+        </select>
       </div>
     </div>
 
     <div class="drawer" id="drawer-media">
       <div class="d-head"><span id="mediaTitle">Media (S1)</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <label class="d-btn primary">🖼️ Upload BG / Video<input type="file" id="bgFile" accept="image/*,video/*" hidden onchange="uploadMedia(this,'bg')" /></label>
-        <label class="d-btn">🧍 Upload Character<input type="file" id="charFile" accept="image/*,video/*" hidden onchange="uploadMedia(this,'char')" /></label>
+        <label class="d-btn primary">🖼️ Upload BG<input type="file" accept="image/*,video/*" hidden onchange="uploadMedia(this,'bg')" /></label>
+        <label class="d-btn">🧍 Upload Char<input type="file" accept="image/*,video/*" hidden onchange="uploadMedia(this,'char')" /></label>
       </div>
       <div class="d-row">
-        <div><span class="d-lbl">Char Scale</span><input type="range" id="charScale" min="50" max="160" value="100" oninput="renderFrame()" /></div>
-        <div><span class="d-lbl">Char Y-Pos</span><input type="range" id="charY" min="-150" max="150" value="0" oninput="renderFrame()" /></div>
-      </div>
-      <div class="d-row">
-        <select class="d-select" id="chromaMode" onchange="renderFrame()">
-          <option value="none">Chroma Key: OFF</option>
-          <option value="green">Green Screen</option>
-          <option value="white">White BG</option>
-        </select>
+        <select class="d-select" id="chromaMode" onchange="renderFrame()"><option value="none">Chroma: OFF</option><option value="green">Green Screen</option><option value="white">White BG</option></select>
         <input type="range" id="chromaSens" min="20" max="120" value="65" oninput="renderFrame()" />
       </div>
     </div>
 
     <div class="drawer" id="drawer-audio">
-      <div class="d-head"><span>Music & Audio Studio</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>Add Music & Audio</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <label class="d-btn primary">🎵 Upload MP3 / Video<input type="file" id="audioFile" accept="audio/*,video/*" hidden onchange="uploadAudio(this)" /></label>
+        <label class="d-btn primary">🎵 Upload MP3/Video<input type="file" accept="audio/*,video/*" hidden onchange="uploadAudio(this)" /></label>
         <button class="d-btn" id="synthBtn" onclick="toggleSynth()">Synth Beat: OFF</button>
       </div>
       <div class="d-row">
-        <div><span class="d-lbl">Start Offset (Sec)</span><input type="number" class="d-input" id="audioOffset" value="0" min="0" /></div>
-        <div><span class="d-lbl">Volume</span><input type="range" id="audioVol" min="0" max="100" value="85" oninput="setAudioVol(this.value)" /></div>
+        <input type="number" class="d-input" id="audioOffset" value="0" min="0" placeholder="Start Sec" />
+        <input type="range" id="audioVol" min="0" max="100" value="85" oninput="setAudioVol(this.value)" />
       </div>
     </div>
 
     <div class="drawer" id="drawer-fx">
-      <div class="d-head"><span>Color Grading & Effects</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>Effects & Filters</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
         <select class="d-select" id="lutSelect" onchange="updateFX()">
-          <option value="none">Filter: Normal</option>
-          <option value="pastel">Pastel Anime</option>
-          <option value="golden">Golden Hour</option>
-          <option value="moody">Moody Dark</option>
-          <option value="cyber">Neon Cyber</option>
-          <option value="bw">Classic B&W</option>
-          <option value="vintage">Retro Vintage</option>
+          <option value="none">Filter: Normal</option><option value="pastel">Pastel Anime</option>
+          <option value="golden">Golden Hour</option><option value="moody">Moody Dark</option><option value="cyber">Neon Cyber</option><option value="bw">B&W</option>
         </select>
         <select class="d-select" id="scParticles" onchange="updateFX()">
-          <option value="sakura">Sakura Petals</option>
-          <option value="bokeh">Soft Bokeh</option>
-          <option value="embers">Fire Embers</option>
-          <option value="rain">Lo-Fi Rain</option>
-          <option value="none">Particles OFF</option>
+          <option value="sakura">Sakura</option><option value="bokeh">Bokeh</option><option value="embers">Embers</option><option value="none">Particles OFF</option>
         </select>
-      </div>
-      <div class="d-row">
-        <div><span class="d-lbl">Brightness</span><input type="range" id="brightness" min="60" max="140" value="100" oninput="renderFrame()" /></div>
-        <div><span class="d-lbl">Contrast</span><input type="range" id="contrast" min="60" max="150" value="100" oninput="renderFrame()" /></div>
-        <div><span class="d-lbl">Vignette</span><input type="range" id="vignette" min="0" max="80" value="20" oninput="renderFrame()" /></div>
       </div>
       <input type="text" class="d-input" id="wmText" value="@ANJANI" placeholder="Watermark" oninput="updateFX()" />
     </div>
 
     <div class="drawer" id="drawer-code">
-      <div class="d-head"><span>AI JSON Code Swapper</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>AI JSON Code</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <textarea class="d-area" id="jsonBox"></textarea>
       <div class="d-row">
         <button class="d-btn primary" onclick="applyJSON()">▶ Apply & Play</button>
@@ -300,62 +237,17 @@
     </div>
 
     <div class="drawer" id="drawer-viral">
-      <div class="d-head"><span>Viral Reels Analyzer</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>Viral Reels Score</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
         <div class="viral-score" id="viralScore">92 / 100</div>
         <button class="d-btn primary" onclick="copyHashtags()">Copy Hashtags</button>
       </div>
-      <p id="viralTips" class="viral-tips"></p>
+      <p class="viral-tips">Reels/Shorts retention ke liye duration aur cuts strong hain. Best posting time: 7:30 PM – 9:00 PM IST.</p>
     </div>
   </div>
 
-  <script>
-    setTimeout(function() {
-      var sp = document.getElementById('splash');
-      if (sp) { sp.classList.add('hide'); setTimeout(function(){ sp.style.display = 'none'; }, 400); }
-    }, 1000);
+  <script src="presets.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
 
-    var PRESETS = {
-      sakura: {
-        title: "Pastel Sakura 2D", grad: "linear-gradient(135deg,#ff9a9e,#fecfef)", watermark: "@ANJANI", lut: "pastel",
-        scenes: [
-          { id:"S1", dur:4, speed:1, anim:"none", trans:"flash", bg:["#FFFDFE","#FFD9E8"], text:"CODEREEL", sub:"Pastel 2D Edit", textPos:"center", textColor:"#ffffff", particles:"sakura" },
-          { id:"S2", dur:6, speed:1, anim:"none", trans:"flash", bg:["#FFFDFE","#FFD4E5"], text:"", sub:"", textPos:"center", textColor:"#ffffff", particles:"sakura" },
-          { id:"S3", dur:5, speed:1, anim:"none", trans:"fade", bg:["#08080c","#000000"], text:"@ANJANI", sub:"Follow for more", textPos:"center", textColor:"#ffffff", particles:"none" }
-        ]
-      },
-      sajaniya: {
-        title: "Sun Re Sajaniya 3D", grad: "linear-gradient(135deg,#42183a,#f2709c)", watermark: "@ANJANI", lut: "pastel",
-        scenes: [
-          { id:"S1", dur:5, speed:1, anim:"parallax", trans:"flash", bg:["#2b1055","#7597de"], text:"SUN RE SAJANIYA", sub:"Tere sang duniya...", textPos:"center", textColor:"#ffffff", particles:"bokeh" },
-          { id:"S2", dur:5, speed:0.75, anim:"zoom_in", trans:"zoom_pop", bg:["#42183a","#f2709c"], text:"HAR SU BAHAAR HAI", sub:"Jiya nahi jaye re...", textPos:"center", textColor:"#ffffff", particles:"sakura" },
-          { id:"S3", dur:5, speed:1, anim:"none", trans:"fade", bg:["#090910","#000000"], text:"@ANJANI", sub:"CodeReel V5 Pro", textPos:"center", textColor:"#00e5c3", particles:"none" }
-        ]
-      },
-      phonk: {
-        title: "Phonk Velocity", grad: "linear-gradient(135deg,#701a75,#0284c7)", watermark: "@ANJANI", lut: "cyber",
-        scenes: [
-          { id:"S1", dur:4, speed:1.5, anim:"zoom_in", trans:"shake", bg:["#1a001a","#4d0039"], text:"UNSTOPPABLE", sub:"LEVEL UP", textPos:"center", textColor:"#ff3e8a", particles:"embers" },
-          { id:"S2", dur:4, speed:0.5, anim:"zoom_out", trans:"flash", bg:["#001a2c","#004d66"], text:"SLOW-MO DROP", sub:"NO LIMITS", textPos:"center", textColor:"#00e5c3", particles:"embers" },
-          { id:"S3", dur:4, speed:1, anim:"none", trans:"fade", bg:["#050505","#111111"], text:"@ANJANI", sub:"DROP A LIKE", textPos:"center", textColor:"#ffffff", particles:"none" }
-        ]
-      },
-      tiranga: {
-        title: "26/11 Tiranga", grad: "linear-gradient(135deg,#ea580c,#0f766e)", watermark: "@ANJANI", lut: "moody",
-        scenes: [
-          { id:"S1", dur:6, speed:1, anim:"parallax", trans:"fade", bg:["#0b0f19","#1e293b"], text:"26 / 11 MUMBAI", sub:"We Never Forget", textPos:"center", textColor:"#ffffff", particles:"embers" },
-          { id:"S2", dur:6, speed:0.75, anim:"zoom_in", trans:"flash", bg:["#7c2d12","#134e4a"], text:"JAI HIND", sub:"@ANJANI", textPos:"center", textColor:"#fde68a", particles:"embers" }
-        ]
-      },
-      lofi: {
-        title: "Midnight Lo-Fi", grad: "linear-gradient(135deg,#0f172a,#4338ca)", watermark: "@ANJANI", lut: "moody",
-        scenes: [
-          { id:"S1", dur:6, speed:0.75, anim:"pan_right", trans:"fade", bg:["#090d16","#1e1b4b"], text:"KUCH LOG YAADON MEIN", sub:"Hamesha rehte hain...", textPos:"bottom", textColor:"#e2e8f0", particles:"rain" },
-          { id:"S2", dur:6, speed:1, anim:"none", trans:"fade", bg:["#020617","#000000"], text:"@ANJANI", sub:"Midnight Vibes", textPos:"center", textColor:"#94a3b8", particles:"bokeh" }
-        ]
-      },
-      golden: {
-        title: "Golden Hour", grad: "linear-gradient(135deg,#b45309,#f59e0b)", watermark: "@ANJANI", lut: "golden",
-        scenes: [
-          { id:"S1", dur:6, speed:0.75, anim:"parallax", trans:"fade", bg:["#451a03","#d97706"], text:"GOLDEN HOURS", sub:"Chasing sunsets...", textPos:"center", textColor:"#fef3c7", particles:"bokeh" },
-          { id:"S2", 
