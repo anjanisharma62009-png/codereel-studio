@@ -1,189 +1,286 @@
-(function (global) {
-  "use strict";
+// ============================================================================
+// CodeReel Studio V5 Pro — Presets, AI Prompt & Viral Templates (File 3 of 5)
+// ============================================================================
 
-  function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
+window.cloneObj = function (obj) {
+  return JSON.parse(JSON.stringify(obj));
+};
 
-  function makeScene(overrides) {
-    return Object.assign(
-      {
-        id: "S1",
-        dur: 5,
-        speed: 1.0,
-        anim: "none",
-        trans: "none",
-        bg: ["#111827", "#1f2937"],
-        text: "",
-        sub: "",
-        textPos: "center",
-        textColor: "#ffffff",
-        particles: "none"
-      },
-      overrides || {}
-    );
-  }
-
-  const PRESETS = {
-    sakura: {
-      key: "sakura",
-      title: "Pastel Sakura 2D",
-      tag: "2D Flat • 19s",
-      grad: "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 4, speed: 1.0, anim: "none", trans: "flash", bg: ["#FFFDFE", "#FFD9E8"], particles: "sakura" }),
-        makeScene({ id: "S2", dur: 9, speed: 1.0, anim: "none", trans: "flash", bg: ["#FFFDFE", "#FFD4E5"], particles: "sakura" }),
-        makeScene({ id: "S3", dur: 6, speed: 1.0, anim: "none", trans: "fade", bg: ["#000000", "#000000"], text: "@ANJANI", sub: "Follow for more edits", particles: "none" })
-      ]
-    },
-
-    sajaniya: {
-      key: "sajaniya",
-      title: "Sun Re Sajaniya 3D",
-      tag: "3D Parallax • 24s",
-      grad: "linear-gradient(135deg, #42183a 0%, #f2709c 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 6, speed: 1.0, anim: "parallax", trans: "flash", bg: ["#2b1055", "#7597de"], text: "SUN RE SAJANIYA", sub: "Tere sang duniya...", particles: "bokeh" }),
-        makeScene({ id: "S2", dur: 6, speed: 0.75, anim: "zoom_in", trans: "zoom_pop", bg: ["#42183a", "#f2709c"], text: "HAR SU BAHAAR HAI", sub: "Jiya nahi jaye re...", particles: "sakura" }),
-        makeScene({ id: "S3", dur: 6, speed: 1.0, anim: "parallax", trans: "flash", bg: ["#0f172a", "#312e81"], text: "TUMSE HI PYAAR HAI", sub: "Meri duniya mein teri tasveer...", particles: "bokeh" }),
-        makeScene({ id: "S4", dur: 6, speed: 1.0, anim: "zoom_out", trans: "fade", bg: ["#090910", "#000000"], text: "@ANJANI", sub: "Crafted in CodeReel Studio", particles: "none" })
-      ]
-    },
-
-    tiranga: {
-      key: "tiranga",
-      title: "26/11 Tiranga Tribute",
-      tag: "3D Tribute • 24s",
-      grad: "linear-gradient(135deg, #ea580c 0%, #0f766e 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 8, speed: 1.0, anim: "parallax", trans: "fade", bg: ["#0b0f19", "#1e293b"], text: "26 / 11 MUMBAI", sub: "We Never Forget", particles: "embers" }),
-        makeScene({ id: "S2", dur: 8, speed: 0.75, anim: "zoom_in", trans: "flash", bg: ["#7c2d12", "#134e4a"], text: "LEHRA KE JHOOME TIRANGA", sub: "Shat Shat Naman", particles: "embers" }),
-        makeScene({ id: "S3", dur: 8, speed: 1.0, anim: "none", trans: "fade", bg: ["#050508", "#000000"], text: "JAI HIND", sub: "@ANJANI", particles: "none" })
-      ]
-    },
-
-    phonk: {
-      key: "phonk",
-      title: "Phonk Slow-Mo Drop",
-      tag: "Velocity • 12s",
-      grad: "linear-gradient(135deg, #701a75 0%, #0284c7 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 4, speed: 1.5, anim: "zoom_in", trans: "shake", bg: ["#1a001a", "#4d0039"], text: "UNSTOPPABLE", sub: "FAST BEAT", particles: "embers" }),
-        makeScene({ id: "S2", dur: 4, speed: 0.5, anim: "parallax", trans: "flash", bg: ["#001a2c", "#004d66"], text: "0.5x SLOW-MO", sub: "BEAT DROP", particles: "embers" }),
-        makeScene({ id: "S3", dur: 4, speed: 1.0, anim: "zoom_out", trans: "zoom_pop", bg: ["#050505", "#111111"], text: "@ANJANI", sub: "DROP A LIKE", particles: "none" })
-      ]
-    },
-
-    lofi: {
-      key: "lofi",
-      title: "Midnight Lo-Fi Shayari",
-      tag: "Rain & Mood • 18s",
-      grad: "linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 9, speed: 0.75, anim: "pan_left", trans: "fade", bg: ["#090d16", "#1e1b4b"], text: "KUCH LOG YAADON MEIN", sub: "Hamesha rehte hain...", particles: "rain" }),
-        makeScene({ id: "S2", dur: 9, speed: 0.75, anim: "pan_right", trans: "fade", bg: ["#0f172a", "#020617"], text: "BAS TUM AUR YEH SHAAM", sub: "@ANJANI", particles: "bokeh" })
-      ]
-    },
-
-    golden: {
-      key: "golden",
-      title: "Golden Hour Aesthetic",
-      tag: "Warm Glow • 16s",
-      grad: "linear-gradient(135deg, #b45309 0%, #f59e0b 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 8, speed: 1.0, anim: "parallax", trans: "flash", bg: ["#451a03", "#d97706"], text: "GOLDEN HOURS", sub: "Chasing sunsets...", particles: "bokeh" }),
-        makeScene({ id: "S2", dur: 8, speed: 1.0, anim: "zoom_in", trans: "fade", bg: ["#78350f", "#f59e0b"], text: "PURE VIBES ONLY", sub: "@ANJANI", particles: "bokeh" })
-      ]
-    },
-
-    cyber: {
-      key: "cyber",
-      title: "Neon Cyber Pulse",
-      tag: "Synthwave • 15s",
-      grad: "linear-gradient(135deg, #06b6d4 0%, #ec4899 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 5, speed: 1.25, anim: "pan_right", trans: "shake", bg: ["#09091a", "#1e1b4b"], text: "CYBER PULSE", sub: "FUTURE READY", particles: "bokeh" }),
-        makeScene({ id: "S2", dur: 5, speed: 0.5, anim: "zoom_in", trans: "flash", bg: ["#1f072e", "#581c87"], text: "NIGHT DRIVE", sub: "NO BRAKES", particles: "embers" }),
-        makeScene({ id: "S3", dur: 5, speed: 1.0, anim: "none", trans: "fade", bg: ["#040408", "#0f172a"], text: "@ANJANI", sub: "CODE REEL STUDIO", particles: "none" })
-      ]
-    },
-
-    monochrome: {
-      key: "monochrome",
-      title: "Cinema Noir Edit",
-      tag: "Dramatic • 14s",
-      grad: "linear-gradient(135deg, #334155 0%, #09090b 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 7, speed: 0.75, anim: "zoom_in", trans: "fade", bg: ["#18181b", "#09090b"], text: "SILENCE SPEAKS", sub: "Every frame matters", particles: "rain" }),
-        makeScene({ id: "S2", dur: 7, speed: 1.0, anim: "zoom_out", trans: "flash", bg: ["#27272a", "#09090b"], text: "@ANJANI", sub: "ORIGINAL CUT", particles: "none" })
-      ]
-    },
-
-    motiv: {
-      key: "motiv",
-      title: "Hustle & Focus Reel",
-      tag: "Bold Cuts • 15s",
-      grad: "linear-gradient(135deg, #dc2626 0%, #111827 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 5, speed: 1.25, anim: "zoom_in", trans: "shake", bg: ["#450a0a", "#111827"], text: "STAY FOCUSED", sub: "WORK IN SILENCE", particles: "embers" }),
-        makeScene({ id: "S2", dur: 5, speed: 1.0, anim: "parallax", trans: "flash", bg: ["#1e1b4b", "#090d16"], text: "BUILD YOUR OWN", sub: "DISCIPLINE WINS", particles: "bokeh" }),
-        makeScene({ id: "S3", dur: 5, speed: 1.0, anim: "none", trans: "fade", bg: ["#000000", "#111827"], text: "@ANJANI", sub: "KEEP GOING", particles: "none" })
-      ]
-    },
-
-    minimal: {
-      key: "minimal",
-      title: "Clean Studio Minimal",
-      tag: "Smooth • 12s",
-      grad: "linear-gradient(135deg, #10b981 0%, #064e3b 100%)",
-      watermark: "@ANJANI",
-      scenes: [
-        makeScene({ id: "S1", dur: 6, speed: 1.0, anim: "pan_left", trans: "fade", bg: ["#064e3b", "#022c22"], text: "CLEAN & SHARP", sub: "CodeReel Studio", particles: "bokeh" }),
-        makeScene({ id: "S2", dur: 6, speed: 1.0, anim: "zoom_in", trans: "fade", bg: ["#0f172a", "#020617"], text: "@ANJANI", sub: "CREATED FOR REELS", particles: "none" })
-      ]
+window.AI_PROMPT_TEMPLATE = `Generate a valid CodeReel Studio V5 JSON for a viral Reel/Short.
+Rules: Output ONLY raw JSON, no markdown or explanation.
+Schema:
+{
+  "title": "Project Name",
+  "watermark": "@ANJANI",
+  "lut": "none | pastel | golden | moody | cyber | bw | vintage",
+  "scenes": [
+    {
+      "id": "S1",
+      "dur": 4.5,
+      "speed": 1.0,
+      "anim": "none | parallax | zoom_in | zoom_out | pan_left | pan_right",
+      "trans": "none | flash | fade | zoom_pop | shake | slide_up",
+      "bg": ["#hex1", "#hex2"],
+      "text": "MAIN HEADING",
+      "sub": "Subtitle or lyrics",
+      "textPos": "center | top | bottom",
+      "textColor": "#ffffff",
+      "particles": "sakura | bokeh | embers | rain | none"
     }
-  };
+  ]
+}`;
 
-  function getAIJSONPrompt() {
-    return [
-      "Generate a valid JSON object for CodeReel Studio with this exact schema:",
-      "{",
-      '  "title": "Reel Title",',
-      '  "watermark": "@ANJANI",',
-      '  "scenes": [',
-      "    {",
-      '      "id": "S1",',
-      '      "dur": 5,',
-      '      "speed": 1.0,',
-      '      "anim": "none | parallax | zoom_in | zoom_out | pan_left | pan_right",',
-      '      "trans": "none | flash | fade | zoom_pop | shake | slide_up",',
-      '      "bg": ["#1e1b4b", "#4c1d95"],',
-      '      "text": "MAIN HEADING",',
-      '      "sub": "Subtitle text",',
-      '      "textPos": "center | top | bottom",',
-      '      "textColor": "#ffffff",',
-      '      "particles": "sakura | bokeh | embers | rain | none"',
-      "    }",
-      "  ]",
-      "}",
-      "Return ONLY valid JSON without markdown or extra commentary."
-    ].join("\n");
+window.VIRAL_HASHTAGS =
+  "#reels #shorts #codereel #animeedit #trending #viralreels #capcutedit #alightmotion #aesthetic #fyp";
+
+window.CODEREEL_PRESETS = {
+  sakura: {
+    title: "Pastel Sakura 2D",
+    grad: "linear-gradient(135deg, #ff9a9e, #fecfef)",
+    watermark: "@ANJANI",
+    lut: "pastel",
+    scenes: [
+      {
+        id: "S1", dur: 4.0, speed: 1.0, anim: "none", trans: "flash",
+        bg: ["#FFFDFE", "#FFD9E8"], text: "", sub: "",
+        textPos: "center", textColor: "#ffffff", particles: "sakura"
+      },
+      {
+        id: "S2", dur: 9.0, speed: 1.0, anim: "none", trans: "flash",
+        bg: ["#FFFDFE", "#FFD4E5"], text: "", sub: "",
+        textPos: "center", textColor: "#ffffff", particles: "sakura"
+      },
+      {
+        id: "S3", dur: 6.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#08080c", "#000000"], text: "@ANJANI", sub: "Follow for more 2D edits",
+        textPos: "center", textColor: "#ffffff", particles: "none"
+      }
+    ]
+  },
+
+  sajaniya: {
+    title: "Sun Re Sajaniya 3D",
+    grad: "linear-gradient(135deg, #42183a, #f2709c)",
+    watermark: "@ANJANI",
+    lut: "pastel",
+    scenes: [
+      {
+        id: "S1", dur: 6.0, speed: 1.0, anim: "parallax", trans: "flash",
+        bg: ["#2b1055", "#7597de"], text: "SUN RE SAJANIYA", sub: "Tere sang duniya...",
+        textPos: "center", textColor: "#ffffff", particles: "bokeh"
+      },
+      {
+        id: "S2", dur: 6.0, speed: 0.75, anim: "zoom_in", trans: "zoom_pop",
+        bg: ["#42183a", "#f2709c"], text: "HAR SU BAHAAR HAI", sub: "Jiya nahi jaye re...",
+        textPos: "center", textColor: "#ffffff", particles: "sakura"
+      },
+      {
+        id: "S3", dur: 6.0, speed: 1.0, anim: "parallax", trans: "flash",
+        bg: ["#0f172a", "#312e81"], text: "TUMSE HI PYAAR HAI", sub: "Meri duniya mein teri tasveer...",
+        textPos: "center", textColor: "#ffffff", particles: "bokeh"
+      },
+      {
+        id: "S4", dur: 6.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#090910", "#000000"], text: "@ANJANI", sub: "Crafted in CodeReel V5",
+        textPos: "center", textColor: "#00e5c3", particles: "none"
+      }
+    ]
+  },
+
+  phonk: {
+    title: "Phonk Velocity",
+    grad: "linear-gradient(135deg, #701a75, #0284c7)",
+    watermark: "@ANJANI",
+    lut: "cyber",
+    scenes: [
+      {
+        id: "S1", dur: 3.5, speed: 1.5, anim: "zoom_in", trans: "shake",
+        bg: ["#1a001a", "#4d0039"], text: "UNSTOPPABLE", sub: "LEVEL UP",
+        textPos: "center", textColor: "#ff3e8a", particles: "embers"
+      },
+      {
+        id: "S2", dur: 4.5, speed: 0.5, anim: "zoom_out", trans: "flash",
+        bg: ["#001a2c", "#004d66"], text: "SLOW-MO DROP", sub: "NO LIMITS",
+        textPos: "center", textColor: "#00e5c3", particles: "embers"
+      },
+      {
+        id: "S3", dur: 4.0, speed: 1.25, anim: "pan_left", trans: "zoom_pop",
+        bg: ["#0f0720", "#3b0764"], text: "KEEP GRINDING", sub: "STAY FOCUSED",
+        textPos: "center", textColor: "#ffffff", particles: "embers"
+      },
+      {
+        id: "S4", dur: 3.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#050505", "#111111"], text: "@ANJANI", sub: "DROP A LIKE",
+        textPos: "center", textColor: "#ffffff", particles: "none"
+      }
+    ]
+  },
+
+  tiranga: {
+    title: "26/11 Tiranga",
+    grad: "linear-gradient(135deg, #ea580c, #0f766e)",
+    watermark: "@ANJANI",
+    lut: "moody",
+    scenes: [
+      {
+        id: "S1", dur: 6.0, speed: 1.0, anim: "parallax", trans: "fade",
+        bg: ["#0b0f19", "#1e293b"], text: "26 / 11 MUMBAI", sub: "We Never Forget",
+        textPos: "center", textColor: "#ffffff", particles: "embers"
+      },
+      {
+        id: "S2", dur: 6.0, speed: 0.75, anim: "zoom_in", trans: "flash",
+        bg: ["#7c2d12", "#134e4a"], text: "LEHRA KE JHOOME TIRANGA", sub: "Shat Shat Naman",
+        textPos: "center", textColor: "#fde68a", particles: "embers"
+      },
+      {
+        id: "S3", dur: 6.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#050508", "#000000"], text: "JAI HIND", sub: "@ANJANI",
+        textPos: "center", textColor: "#ffffff", particles: "none"
+      }
+    ]
+  },
+
+  lofi: {
+    title: "Midnight Lo-Fi",
+    grad: "linear-gradient(135deg, #0f172a, #4338ca)",
+    watermark: "@ANJANI",
+    lut: "moody",
+    scenes: [
+      {
+        id: "S1", dur: 6.0, speed: 0.75, anim: "pan_right", trans: "fade",
+        bg: ["#090d16", "#1e1b4b"], text: "KUCH LOG YAADON MEIN", sub: "Hamesha rehte hain...",
+        textPos: "bottom", textColor: "#e2e8f0", particles: "rain"
+      },
+      {
+        id: "S2", dur: 6.0, speed: 0.75, anim: "zoom_in", trans: "slide_up",
+        bg: ["#0f172a", "#312e81"], text: "BAARISH AUR KHAMOSHI", sub: "Bas tum aur yeh shaam...",
+        textPos: "bottom", textColor: "#e2e8f0", particles: "rain"
+      },
+      {
+        id: "S3", dur: 5.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#020617", "#000000"], text: "@ANJANI", sub: "Midnight Vibes",
+        textPos: "center", textColor: "#94a3b8", particles: "bokeh"
+      }
+    ]
+  },
+
+  golden: {
+    title: "Golden Hour",
+    grad: "linear-gradient(135deg, #b45309, #f59e0b)",
+    watermark: "@ANJANI",
+    lut: "golden",
+    scenes: [
+      {
+        id: "S1", dur: 6.0, speed: 0.75, anim: "parallax", trans: "fade",
+        bg: ["#451a03", "#d97706"], text: "GOLDEN HOURS", sub: "Chasing sunsets...",
+        textPos: "center", textColor: "#fef3c7", particles: "bokeh"
+      },
+      {
+        id: "S2", dur: 6.0, speed: 1.0, anim: "pan_left", trans: "flash",
+        bg: ["#78350f", "#f59e0b"], text: "PURE VIBES ONLY", sub: "Peace in every frame",
+        textPos: "center", textColor: "#ffffff", particles: "bokeh"
+      },
+      {
+        id: "S3", dur: 5.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#1c1917", "#000000"], text: "@ANJANI", sub: "Save this Reel",
+        textPos: "center", textColor: "#fcd34d", particles: "none"
+      }
+    ]
+  },
+
+  cyber: {
+    title: "Neon Cyber Edit",
+    grad: "linear-gradient(135deg, #06b6d4, #ec4899)",
+    watermark: "@ANJANI",
+    lut: "cyber",
+    scenes: [
+      {
+        id: "S1", dur: 4.0, speed: 1.25, anim: "zoom_in", trans: "shake",
+        bg: ["#082f49", "#831843"], text: "CYBER MODE", sub: "SYSTEM ONLINE",
+        textPos: "top", textColor: "#00e5c3", particles: "embers"
+      },
+      {
+        id: "S2", dur: 5.0, speed: 0.5, anim: "parallax", trans: "zoom_pop",
+        bg: ["#1e1b4b", "#0e7490"], text: "NEXT LEVEL", sub: "60 FPS RENDER",
+        textPos: "center", textColor: "#ff3e8a", particles: "bokeh"
+      },
+      {
+        id: "S3", dur: 4.0, speed: 1.0, anim: "none", trans: "flash",
+        bg: ["#09090b", "#000000"], text: "@ANJANI", sub: "Subscribe / Follow",
+        textPos: "center", textColor: "#ffffff", particles: "none"
+      }
+    ]
+  },
+
+  motivation: {
+    title: "Dark Grind",
+    grad: "linear-gradient(135deg, #18181b, #52525b)",
+    watermark: "@ANJANI",
+    lut: "bw",
+    scenes: [
+      {
+        id: "S1", dur: 5.0, speed: 0.75, anim: "zoom_in", trans: "fade",
+        bg: ["#09090b", "#27272a"], text: "WORK IN SILENCE", sub: "Let results make the noise",
+        textPos: "center", textColor: "#ffffff", particles: "embers"
+      },
+      {
+        id: "S2", dur: 5.0, speed: 1.0, anim: "zoom_out", trans: "flash",
+        bg: ["#18181b", "#3f3f46"], text: "DISCIPLINE > MOTIVATION", sub: "Every single day",
+        textPos: "center", textColor: "#f8fafc", particles: "none"
+      },
+      {
+        id: "S3", dur: 4.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#000000", "#000000"], text: "@ANJANI", sub: "Never Give Up",
+        textPos: "center", textColor: "#a1a1aa", particles: "none"
+      }
+    ]
+  },
+
+  vintage: {
+    title: "Retro 90s Film",
+    grad: "linear-gradient(135deg, #713f12, #a16207)",
+    watermark: "@ANJANI",
+    lut: "vintage",
+    scenes: [
+      {
+        id: "S1", dur: 6.0, speed: 0.75, anim: "pan_left", trans: "fade",
+        bg: ["#292524", "#78350f"], text: "OLD MEMORIES", sub: "1998 • Film Reel",
+        textPos: "bottom", textColor: "#fef3c7", particles: "bokeh"
+      },
+      {
+        id: "S2", dur: 6.0, speed: 0.75, anim: "zoom_in", trans: "fade",
+        bg: ["#422006", "#854d0e"], text: "TIMELESS MOMENTS", sub: "Captured forever",
+        textPos: "bottom", textColor: "#fef3c7", particles: "bokeh"
+      }
+    ]
+  },
+
+  anime_amv: {
+    title: "Anime AMV Flash",
+    grad: "linear-gradient(135deg, #dc2626, #7c3aed)",
+    watermark: "@ANJANI",
+    lut: "cyber",
+    scenes: [
+      {
+        id: "S1", dur: 3.0, speed: 1.5, anim: "zoom_in", trans: "shake",
+        bg: ["#450a0a", "#991b1b"], text: "AWAKEN", sub: "POWER UNLEASHED",
+        textPos: "center", textColor: "#ffffff", particles: "embers"
+      },
+      {
+        id: "S2", dur: 3.5, speed: 0.5, anim: "parallax", trans: "flash",
+        bg: ["#2e1065", "#6d28d9"], text: "SOLO MODE", sub: "ARISE",
+        textPos: "center", textColor: "#c4b5fd", particles: "embers"
+      },
+      {
+        id: "S3", dur: 3.5, speed: 1.25, anim: "zoom_out", trans: "zoom_pop",
+        bg: ["#0f172a", "#1e3a8a"], text: "NO MERCY", sub: "AMV EDIT",
+        textPos: "center", textColor: "#38bdf8", particles: "embers"
+      },
+      {
+        id: "S4", dur: 3.0, speed: 1.0, anim: "none", trans: "fade",
+        bg: ["#000000", "#09090b"], text: "@ANJANI", sub: "AMV Studio",
+        textPos: "center", textColor: "#ffffff", particles: "none"
+      }
+    ]
   }
-
-  global.CodeReelPresets = {
-    PRESETS: PRESETS,
-    deepClone: deepClone,
-    makeScene: makeScene,
-    getAIJSONPrompt: getAIJSONPrompt
-  };
-})(window);
-      
+};
