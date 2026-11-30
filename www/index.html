@@ -1,277 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CodeReel Studio V8</title>
-  <link rel="stylesheet" href="style.css" />
-  <script>
-    window._lastErr = "None";
-    window.onerror = function(m, u, l) {
-      window._lastErr = m + " (L" + l + ")";
-      var b = document.createElement("div");
-      b.style.cssText = "position:fixed;top:8px;left:8px;right:8px;z-index:99999;background:#dc2626;color:#fff;padding:8px;border-radius:8px;font-size:11px;font-weight:700;";
-      b.textContent = "Error: " + window._lastErr;
-      if (document.body) document.body.appendChild(b);
-    };
-  </script>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>CodeReel Studio Pro</title>
+<style>
+:root{--bg:#06070a;--card:#101218;--card2:#181b24;--bd:rgba(255,255,255,.09);--cy:#00e5c3;--pk:#ff3e8a;--vi:#7c3aed;--tx:#f4f5f8;--mt:#8b90a0;--grad:linear-gradient(135deg,#00e5c3,#3b82f6 55%,#ec4899)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--tx);user-select:none}
+.ic{width:17px;height:17px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.tap{transition:transform .12s cubic-bezier(.2,.8,.2,1),opacity .15s;cursor:pointer}.tap:active{transform:scale(.93)}
+#splash{position:fixed;inset:0;z-index:99;background:#050608;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s}
+#splash.hide{opacity:0;pointer-events:none}
+.scr{position:fixed;inset:0;display:none;overflow:hidden}.scr.on{display:flex;flex-direction:column}
+#editorScreen.on{display:grid;grid-template-rows:46px minmax(0,1fr) 38px 134px 56px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:46px;border-bottom:1px solid var(--bd);background:rgba(10,12,18,.92);backdrop-filter:blur(12px);gap:6px;z-index:10}
+.brand{font-size:17px;font-weight:900;letter-spacing:.3px}.brand span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pills{display:flex;gap:5px;align-items:center}
+.pill{display:flex;align-items:center;gap:4px;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}
+.pill.cy{border-color:rgba(0,229,195,.45);color:var(--cy)}
+.ibtn{width:30px;height:30px;border-radius:8px;background:var(--card2);color:var(--tx);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center}
+.ibtn.on{border-color:var(--cy);color:var(--cy)}
+.exp{background:var(--grad);color:#041311;border:none;border-radius:8px;padding:6px 13px;font-size:11px;font-weight:900}
+.scroll{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:13px}
+.hero{background:linear-gradient(145deg,#0d2626,#151326 60%,#231124);border:1px solid rgba(0,229,195,.35);border-radius:18px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 30px rgba(0,229,195,.08)}
+.hero h2{font-size:15px;font-weight:900;margin:4px 0 3px}.hero p{font-size:11px;color:#cbd5e1;line-height:1.35}
+.tag{background:var(--cy);color:#041c18;font-size:9px;font-weight:900;padding:2px 7px;border-radius:5px;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:15px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.c-ic{width:36px;height:36px;border-radius:10px;background:var(--card2);color:var(--cy);display:flex;align-items:center;justify-content:center}
+.card h3{font-size:12px;font-weight:800}.card p{font-size:10px;color:var(--mt)}
+.sec{font-size:10px;font-weight:800;color:var(--mt);letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px}
+.row-x{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.tpl{min-width:110px;height:102px;border-radius:13px;padding:9px;flex-shrink:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid rgba(255,255,255,.14)}
+.tpl b{font-size:11px;color:#fff;text-shadow:0 1px 4px #000}.tpl span{font-size:9px;color:rgba(255,255,255,.85)}
+.del-x{position:absolute;top:5px;right:5px;width:19px;height:19px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;border:none;font-size:11px}
+.stage{min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px 12px;background:#040507;position:relative}
+.cwrap{position:relative;display:flex;align-items:center;justify-content:center}
+canvas{background:#000;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.9);display:block}
+.sz{position:absolute;inset:0;pointer-events:none;display:none;border-radius:10px;border:1.5px dashed rgba(0,229,195,.65)}.sz.on{display:block}
+.sz-r{position:absolute;right:6px;bottom:20%;width:26px;height:100px;border:1px dashed var(--pk);border-radius:6px;background:rgba(255,62,138,.12)}
+.sz-b{position:absolute;left:6px;right:38px;bottom:6px;height:16%;border:1px dashed #f59e0b;border-radius:6px;background:rgba(245,158,11,.12)}
+.trans{display:flex;align-items:center;gap:8px;padding:0 12px;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--bg)}
+.trans input{flex:1;accent-color:var(--cy)}.ttxt{font-size:10px;color:var(--mt);min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
+.tl{background:#0b0c11;padding:7px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.acts{display:flex;gap:5px;align-items:center}
+.chip{display:flex;align-items:center;gap:4px;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:7px;padding:4px 8px;font-size:10px;font-weight:700}
+.chip.pk{color:var(--pk)}.sv{margin-left:auto;font-size:9px;color:var(--cy);font-weight:800}
+.clip{min-width:74px;height:40px;border-radius:8px;padding:4px 7px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;font-size:9px;font-weight:800;color:#fff;border:2px solid transparent;text-shadow:0 1px 3px #000}
+.clip.on{border-color:var(--cy);box-shadow:0 0 12px rgba(0,229,195,.3)}
+.addc{min-width:34px;height:34px;border-radius:8px;background:var(--card2);color:var(--tx);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.abar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,rgba(124,58,237,.18),rgba(0,229,195,.12));border:1px solid rgba(124,58,237,.35);border-radius:8px;padding:5px 9px;font-size:10px;font-weight:700;color:#e2e8f0}
+.tbar{background:#07080b;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-around;padding:0 3px}
+.tbi{background:none;border:none;color:var(--mt);min-width:44px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:700}.tbi.on{color:var(--cy)}
+.pro{display:none}body.pm .pro{display:flex}
+.drw{position:fixed;left:0;right:0;bottom:56px;background:var(--card);border-top:1px solid var(--bd);border-radius:16px 16px 0 0;padding:12px 14px;z-index:40;display:none;flex-direction:column;gap:8px;box-shadow:0 -10px 30px rgba(0,0,0,.9)}.drw.on{display:flex}
+.dh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}
+.dn{background:var(--card2);color:var(--cy);border:1px solid var(--bd);border-radius:7px;padding:4px 10px;font-size:10px;font-weight:800}
+.drow{display:flex;gap:7px;align-items:center}.drow>*{flex:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:11px;font-weight:700}
+.btn.cy{background:var(--cy);color:#041c18;border:none;font-weight:900}
+.inp,.sel,.txt{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:8px 10px;color:var(--tx);font-size:11px;font-weight:600;outline:none;margin-bottom:8px}.txt{min-height:60px;resize:none}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}.mbg.on{display:flex}
+.box{width:100%;max-width:440px;max-height:84dvh;overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:15px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.rc{height:34px;border-radius:8px;background:var(--bg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--mt)}.rc.on{border-color:var(--cy);color:var(--cy);background:rgba(0,229,195,.12)}
+.citem{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px;margin-bottom:7px}
+.cpr{font-size:10px;color:#cbd5e1;background:var(--card);padding:6px;border-radius:6px;margin:5px 0}
+.tabs{display:flex;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:8px}.tb{flex:1;text-align:center;padding:5px;border-radius:6px;font-size:11px;font-weight:800;color:var(--mt)}.tb.on{background:var(--card2);color:var(--cy)}
+</style>
 </head>
 <body>
+<div id="splash" onclick="this.style.display='none'"><div style="font-size:22px;font-weight:900">Code<span style="color:#00e5c3">Reel</span> Pro</div><div style="font-size:10px;color:#8b90a0;letter-spacing:2px;margin-top:4px">UNIFIED STUDIO ENGINE</div></div>
 
-  <!-- SPLASH -->
-  <div id="splash" onclick="this.style.display='none'">
-    <svg width="78" height="78" viewBox="0 0 120 120" fill="none">
-      <defs><linearGradient id="g1" x1="15" y1="60" x2="105" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3e8a"/><stop offset="1" stop-color="#00e5c3"/></linearGradient></defs>
-      <rect x="16" y="56" width="88" height="8" rx="4" fill="url(#g1)"/>
-      <path d="M44 50 L62 24 C70 13 88 18 85 32 L78 50" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
-      <path d="M76 70 L58 96 C50 107 32 102 35 88 L42 70" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
-    </svg>
-    <div class="s-txt">Code<span>Reel</span> V8</div>
-    <div class="s-sub">CLONE • AUTO-EDIT • STUDIO</div>
-  </div>
-
-  <!-- 1. HOME SCREEN -->
-  <div id="homeScreen" class="screen active">
-    <div class="top-bar">
-      <div class="brand">Code<span>Reel</span></div>
-      <div class="top-pills">
-        <button class="pill-ic cyan tap" id="modePill" onclick="toggleMode()">Easy Mode</button>
-        <button class="pill-ic tap" id="langPill" onclick="toggleLang()">HI / EN</button>
-        <button class="pill-ic tap" onclick="openFeedback('bug')"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
-        <button class="pill-ic tap" onclick="openGuide(0)"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></button>
-      </div>
-    </div>
-
-    <div class="home-scroll">
-      <!-- REFERENCE VIDEO CLONER -->
-      <div class="hero-banner tap" onclick="openClonerModal()">
-        <div>
-          <span class="badge" data-t="cloneBadge">AI REFERENCE CLONER</span>
-          <h2 data-t="cloneTitle">Reference Video Clone Karein</h2>
-          <p data-t="cloneDesc">Instagram video upload karein—app cuts pakad kar AI prompts dega aur video edit kar dega</p>
-        </div>
-        <svg class="ic-svg ic-lg" style="color:var(--cyan);" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-      </div>
-
-      <div class="cta-grid">
-        <div class="cta-card tap" onclick="openSlideshowModal()">
-          <div class="cta-circle"><svg class="ic-svg ic-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></div>
-          <div><h3 data-t="autoPhotoTitle">Auto-Fit Photos</h3><p data-t="autoPhotoDesc">Photos chunein, beat edit ready</p></div>
-        </div>
-
-        <div class="cta-card tap" onclick="openProjectSheet()">
-          <div class="cta-circle"><svg class="ic-svg ic-lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
-          <div><h3 data-t="newProjTitle">Blank Studio</h3><p data-t="newProjDesc">Khud se edit karein</p></div>
-        </div>
-      </div>
-
-      <div id="recentDraftsSec" style="display:none;">
-        <div class="sec-title" data-t="draftsSec">Saved Drafts</div>
-        <div class="preset-row" id="recentDrafts"></div>
-      </div>
-
-      <div>
-        <div class="sec-title" data-t="tplSec">1-Click Mood Templates</div>
-        <div class="preset-row" id="homePresets"></div>
-      </div>
+<div id="homeScreen" class="scr on">
+  <div class="bar">
+    <div class="brand">Code<span>Reel</span></div>
+    <div class="pills">
+      <button class="pill cy tap" id="mPill" onclick="togMode()">Easy</button>
+      <button class="pill tap" id="lPill" onclick="togLang()">HI/EN</button>
+      <button class="pill tap" onclick="openM('fbM')"><svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+      <button class="pill tap" onclick="openG(0)"><svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></button>
     </div>
   </div>
+  <div class="scroll">
+    <div class="hero tap" onclick="openCloner()">
+      <div><span class="tag" data-t="cb">AI REFERENCE CLONER</span><h2 data-t="ct">Instagram Video Clone Karein</h2><p data-t="cd">Reference video daalein—app cuts pakad kar AI prompts dega aur auto-edit karega</p></div>
+      <svg class="ic" style="width:26px;height:26px;color:var(--cy)" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+    </div>
+    <div class="grid2">
+      <div class="card tap" onclick="openSlide()"><div class="c-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></div><h3 data-t="pt">Photo Se Video</h3><p data-t="pd">Photos chunein, auto beat edit</p></div>
+      <div class="card tap" onclick="openM('newM')"><div class="c-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3 data-t="nt">Naya Project</h3><p data-t="nd">Blank studio kholein</p></div>
+    </div>
+    <div id="drSec" style="display:none"><div class="sec" data-t="ds">Saved Drafts</div><div class="row-x" id="drRow"></div></div>
+    <div><div class="sec" data-t="ts">1-Click Templates</div><div class="row-x" id="tpRow"></div></div>
+  </div>
+</div>
 
-  <!-- REFERENCE VIDEO CLONER MODAL -->
-  <div id="clonerModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
-    <div class="sheet">
-      <div class="d-head" style="margin-bottom:10px;"><span>Reference Video Cloner</span><button class="done-btn tap" onclick="document.getElementById('clonerModal').classList.remove('open')">Close</button></div>
-      <label class="d-btn primary tap" style="margin-bottom:9px;" id="refVidLbl">1. Upload Reference Video (Instagram/Reels)<input type="file" accept="video/*" hidden onchange="analyzeRefVideo(this)" /></label>
-      <textarea class="s-area" id="cloneChangeTxt" placeholder="2. Video mein kya badalna hai? (Jaise: Ladke ki jagah anime hero aur baarish wali raat chahiye)"></textarea>
-      <button class="d-btn tap" style="width:100%;margin-bottom:10px;" onclick="generateClonePrompts()">3. Detect Cuts & Generate AI Prompts</button>
-      <div id="cloneScenesList"></div>
-      <button class="btn-full tap" id="buildCloneBtn" style="display:none;" onclick="applyClonedProject()">4. AUTO-EDIT CLONED VIDEO</button>
+<div id="editorScreen" class="scr">
+  <div class="bar">
+    <button class="pill tap" onclick="goHome()">← Home</button>
+    <div class="pills">
+      <button class="ibtn tap" onclick="undo()"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="ibtn tap" id="szB" onclick="togSZ()"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18M15 3v18"/></svg></button>
+      <button class="pill tap" id="rPill" onclick="cycRatio()">9:16</button>
+      <button class="pill tap" id="emPill" onclick="togMode()">Easy</button>
+      <button class="exp tap" id="expB" onclick="expVid()">Save</button>
     </div>
   </div>
-
-  <!-- AUTO PHOTO SLIDESHOW MODAL -->
-  <div id="slideModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
-    <div class="sheet">
-      <div class="d-head" style="margin-bottom:10px;"><span>Auto-Fit Photos to Beat</span><button class="done-btn tap" onclick="document.getElementById('slideModal').classList.remove('open')">Close</button></div>
-      <label class="d-btn primary tap" style="margin-bottom:9px;" id="multiPhotoLbl">Select Multiple Photos (2 to 10)<input type="file" accept="image/*" multiple hidden onchange="setSlidePhotos(this)" /></label>
-      <input type="text" class="s-input" id="slideTitleTxt" placeholder="Video Title / Shayari (Optional)" />
-      <select class="s-select" id="slideBeatSel">
-        <option value="phonk">Beat: Phonk Bass Drop</option>
-        <option value="lofi">Beat: Midnight Lo-Fi</option>
-        <option value="piano">Beat: Emotional Piano</option>
-      </select>
-      <button class="btn-full tap" onclick="buildPhotoSlideshow()">CREATE VIDEO AUTOMATICALLY</button>
+  <div class="stage" id="stg"><div class="cwrap"><canvas id="cv" width="540" height="960"></canvas><div class="sz" id="sz"><div class="sz-r"></div><div class="sz-b"></div></div></div></div>
+  <div class="trans"><button class="ibtn tap" id="plB" onclick="togPlay()"><svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button><input type="range" id="seek" min="0" max="15" step=".05" value="0" oninput="currentTime=+this.value;draw()"/><span class="ttxt" id="tlbl">00:00 / 00:08</span></div>
+  <div class="tl">
+    <div class="acts">
+      <button class="chip tap" onclick="splitSc()"><span data-t="sp">Split</span></button>
+      <button class="chip tap" onclick="rotSc()">Rotate 90°</button>
+      <button class="chip tap pro" onclick="dupSc()">Copy</button>
+      <button class="chip pk tap" onclick="delSc()">Del</button>
+      <span class="sv" id="sv">Saved</span>
     </div>
+    <div class="row-x" id="trk"></div>
+    <div class="abar tap" onclick="opD('audio')"><span id="albl">+ Add Music / Built-in Beat</span><span style="color:var(--cy);font-size:9px">BEAT SYNC</span></div>
   </div>
-
-  <!-- NEW PROJECT SHEET -->
-  <div id="sheetBackdrop" class="modal-bg" onclick="if(event.target===this) closeProjectSheet()">
-    <div class="sheet">
-      <input type="text" id="newProjName" class="s-input" value="My Reel Edit" placeholder="Project Name" />
-      <div class="ratio-grid" id="ratioBoxes">
-        <div class="r-chip tap" data-r="16:9" onclick="pickRatio(this)">16:9</div>
-        <div class="r-chip tap active" data-r="9:16" onclick="pickRatio(this)">9:16</div>
-        <div class="r-chip tap" data-r="4:5" onclick="pickRatio(this)">4:5</div>
-        <div class="r-chip tap" data-r="1:1" onclick="pickRatio(this)">1:1</div>
-      </div>
-      <button class="btn-full tap" onclick="createNewProject()">START EDITING</button>
-    </div>
+  <div class="tbar">
+    <button class="tbi tap" data-d="media" onclick="opD('media')"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg><span data-t="bm">Media</span></button>
+    <button class="tbi tap" data-d="text" onclick="opD('text')"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span data-t="bt">Text</span></button>
+    <button class="tbi tap" data-d="audio" onclick="opD('audio')"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-t="ba">Music</span></button>
+    <button class="tbi tap" data-d="speed" onclick="opD('speed')"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/></svg><span data-t="bs">Speed</span></button>
+    <button class="tbi tap" data-d="fx" onclick="opD('fx')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/></svg><span data-t="bf">Style</span></button>
+    <button class="tbi tap pro" data-d="edit" onclick="opD('edit')"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><path d="M20 4L8.5 15.5"/></svg><span>Trim</span></button>
+    <button class="tbi tap pro" data-d="anim" onclick="opD('anim')"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></svg><span>Motion</span></button>
+    <button class="tbi tap pro" data-d="code" onclick="opD('code')"><svg class="ic" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg><span>DNA</span></button>
   </div>
+  <div class="drw" id="d-media"><div class="dh"><span>Photo / Video</span><button class="dn tap" onclick="clD()">Done</button></div><div class="drow"><label class="btn cy tap">Upload BG/Video<input type="file" accept="image/*,video/*" hidden onchange="upMed(this)"/></label><select class="sel" style="margin:0" onchange="bgGrid=this.value;draw()"><option value="none">BG: Gradient</option><option value="neon">Neon Grid</option></select></div></div>
+  <div class="drw" id="d-text"><div class="dh"><span>Text & Watermark</span><button class="dn tap" onclick="clD()">Done</button></div><div class="drow"><input class="inp" style="margin:0" id="tx1" placeholder="Heading" oninput="sc().text=this.value;svD();draw()"/><input class="inp" style="margin:0" id="tx2" placeholder="Subtitle" oninput="sc().sub=this.value;svD();draw()"/></div><input class="inp" style="margin:0" id="wmi" value="@ANJANI" oninput="P.wm=this.value;svD();draw()"/></div>
+  <div class="drw" id="d-audio"><div class="dh"><span>Music & Beats</span><button class="dn tap" onclick="clD()">Done</button></div><div class="drow"><label class="btn cy tap">Phone MP3<input type="file" accept="audio/*,video/*" hidden onchange="upAud(this)"/></label><select class="sel" style="margin:0" id="bSel" onchange="setBeat(this.value)"><option value="none">Free Beat: OFF</option><option value="phonk">Phonk Bass</option><option value="lofi">Lo-Fi Chill</option></select></div></div>
+  <div class="drw" id="d-speed"><div class="dh"><span>Slow-Mo & Fast</span><button class="dn tap" onclick="clD()">Done</button></div><div class="drow"><button class="btn tap" onclick="setSpd(.5)">0.5x</button><button class="btn cy tap" onclick="setSpd(1)">1.0x</button><button class="btn tap" onclick="setSpd(1.5)">1.5x</button><button class="btn tap" onclick="setSpd(2)">2.0x</button></div></div>
+  <div class="drw" id="d-fx"><div class="dh"><span>Filter & Particles</span><button class="dn tap" onclick="clD()">Done</button></div><div class="drow"><select class="sel" style="margin:0" id="lutS" onchange="P.lut=this.value;svD();draw()"><option value="none">Clean</option><option value="pastel">Pastel</option><option value="golden">Golden</option><option value="moody">Moody</option><option value="cyber">Cyber</option></select><select class="sel" style="margin:0" id="prtS" onchange="sc().pt=this.value;svD();draw()"><option value="sakura">Sakura</option><option value="bokeh">Bokeh</option><option value="embers">Embers</option><option value="none">Off</option></select></div></div>
+  <div class="drw" id="d-edit"><div class="dh"><span>Scene Duration</span><button class="dn tap" onclick="clD()">Done</button></div><input type="range" id="durR" min="1" max="15" step=".5" value="4" oninput="sc().dur=+this.value;sync();svD();draw()"/></div>
+  <div class="drw" id="d-anim"><div class="dh"><span>Camera & Transition</span><button class="dn tap" onclick="clD()">Done</button></div><div class="drow"><select class="sel" style="margin:0" id="anS" onchange="sc().an=this.value;svD()"><option value="breath">Breathing</option><option value="zoom">Zoom In</option><option value="none">Static</option></select><select class="sel" style="margin:0" id="trS" onchange="sc().tr=this.value;svD()"><option value="impact">Impact</option><option value="flash">Flash</option><option value="none">Cut</option></select></div></div>
+  <div class="drw" id="d-code"><div class="dh"><span>Preset DNA</span><button class="dn tap" onclick="clD()">Done</button></div><textarea class="txt" style="font-family:monospace;font-size:10px" id="jBox"></textarea><div class="drow"><button class="btn cy tap" onclick="appJ()">Apply</button><button class="btn tap" onclick="cpyJ()">Copy DNA</button></div></div>
+</div>
 
-  <!-- 2. EDITOR SCREEN -->
-  <div id="editorScreen" class="screen">
-    <div class="ed-top">
-      <button class="icon-btn tap" onclick="goHome()"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-      <div class="ed-actions">
-        <button class="icon-btn tap" onclick="undo()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-        <button class="icon-btn tap" id="szBtn" onclick="toggleSafeZone()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18M15 3v18"/></svg></button>
-        <button class="pill-btn tap" id="ratioPill" onclick="cycleRatio()">9:16</button>
-        <button class="pill-btn tap" id="edModePill" onclick="toggleMode()">Easy</button>
-        <button class="export-btn tap" id="exportBtn" onclick="exportVideo()">Save</button>
-      </div>
-    </div>
+<!-- MODALS -->
+<div id="clM" class="mbg" onclick="if(event.target===this)clM('clM')"><div class="box"><div class="dh" style="margin-bottom:8px"><span>Reference Video Cloner</span><button class="dn tap" onclick="clM('clM')">Close</button></div><label class="btn cy tap" style="margin-bottom:8px" id="rvL">1. Upload Reference Video<input type="file" accept="video/*" hidden onchange="onRefV(this)"/></label><textarea class="txt" id="clChg" placeholder="2. Kya badalna hai? (Jaise: Anime hero aur baarish wali raat)"></textarea><button class="btn tap" style="width:100%;margin-bottom:8px" onclick="genCl()">3. Detect Cuts & Generate Prompts</button><div id="clList"></div><button class="exp tap" style="width:100%;padding:10px;display:none" id="clGo" onclick="goCl()">4. AUTO-EDIT VIDEO</button></div></div>
+<div id="slM" class="mbg" onclick="if(event.target===this)clM('slM')"><div class="box"><div class="dh" style="margin-bottom:8px"><span>Auto-Fit Photos</span><button class="dn tap" onclick="clM('slM')">Close</button></div><label class="btn cy tap" style="margin-bottom:8px" id="mpL">Select Photos (2-10)<input type="file" accept="image/*" multiple hidden onchange="slF=Array.from(this.files).slice(0,10);document.getElementById('mpL').childNodes[0].nodeValue=slF.length+' Photos'"/></label><input class="inp" id="slT" placeholder="Title / Shayari (Optional)"/><button class="exp tap" style="width:100%;padding:10px" onclick="goSl()">CREATE VIDEO</button></div></div>
+<div id="newM" class="mbg" onclick="if(event.target===this)clM('newM')"><div class="box"><input class="box"><input class="inp" id="npN" value="My Reel"/><div class="rgrid" id="rBox"><div class="rc tap" data-r="16:9" onclick="pkR(this)">16:9</div><div class="rc tap on" data-r="9:16" onclick="pkR(this)">9:16</div><div class="rc tap" data-r="4:5" onclick="pkR(this)">4:5</div><div class="rc tap" data-r="1:1" onclick="pkR(this)">1:1</div></div><button class="exp tap" style="width:100%;padding:10px" onclick="mkNew()">START</button></div></div>
+<div id="gM" class="mbg" onclick="if(event.target===this)clM('gM')"><div class="box" style="text-align:center"><div style="font-size:10px;color:var(--cy);font-weight:800" id="gS">1/3</div><h3 style="margin:6px 0" id="gT"></h3><p style="font-size:12px;color:var(--mt);min-height:46px" id="gD"></p><div class="drow" style="margin-top:10px"><button class="btn tap" onclick="stG(-1)">Prev</button><button class="btn cy tap" onclick="stG(1)">Next</button></div></div></div>
+<div id="fbM" class="mbg" onclick="if(event.target===this)clM('fbM')"><div class="box"><div class="dh" style="margin-bottom:8px"><span>Bug Report / Suggestion</span><button class="dn tap" onclick="clM('fbM')">Close</button></div><div class="tabs"><div class="tb on" id="tB" onclick="fbT='bug';this.classList.add('on');document.getElementById('tI').classList.remove('on')">Bug</div><div class="tb" id="tI" onclick="fbT='idea';this.classList.add('on');document.getElementById('tB').classList.remove('on')">Suggestion</div></div><textarea class="txt" id="fbX" placeholder="Apni baat likhein..."></textarea><div class="drow"><button class="btn tap" onclick="sndFb(0)">Copy</button><button class="btn cy tap" onclick="sndFb(1)">WhatsApp</button></div></div></div>
+<div id="shM" class="mbg" onclick="if(event.target===this)clM('shM')"><div class="box" style="text-align:center"><h3>Video Ready</h3><p style="font-size:12px;color:var(--mt);margin:6px 0 12px">Phone mein save karein ya share karein.</p><div class="drow"><button class="btn tap" onclick="dlV()">Save</button><button class="btn cy tap" onclick="shV()">Share</button></div></div></div>
 
-    <div class="stage">
-      <div class="canvas-wrap">
-        <canvas id="cv" width="540" height="960"></canvas>
-        <div class="safe-zone" id="safeZone"><div class="sz-right"></div><div class="sz-bottom"></div></div>
-      </div>
-    </div>
-
-    <div class="transport">
-      <button class="icon-btn tap" id="playBtn" onclick="togglePlay()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
-      <input type="range" id="seekBar" min="0" max="15" step="0.05" value="0" oninput="seekTo(this.value)" />
-      <span class="time-txt" id="timeLbl">00:00 / 00:15</span>
-    </div>
-
-    <div class="timeline">
-      <div class="clip-actions">
-        <button class="act-chip tap" onclick="splitScene()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M20 4L8.5 15.5M20 20L8.5 8.5"/></svg><span data-t="splitBtn">Split</span></button>
-        <button class="act-chip tap pro-only" onclick="duplicateScene()"><span>Copy</span></button>
-        <button class="act-chip danger tap" onclick="deleteScene()"><span>Del</span></button>
-        <span class="save-tag" id="saveStatus">Saved</span>
-      </div>
-      <div class="track-row" id="sceneTrack"></div>
-      <div class="audio-bar tap" onclick="openDrawer('audio')">
-        <span id="audioTrackLbl">+ Add Music / Built-in Beat</span>
-        <span style="color:var(--cyan);font-size:10px;">AUTO-BEAT</span>
-      </div>
-    </div>
-
-    <!-- TOOLBAR -->
-    <div class="toolbar">
-      <button class="tb-item tap" data-d="media" onclick="openDrawer('media')"><svg class="ic-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg><span data-t="tbMedia">Media</span></button>
-      <button class="tb-item tap" data-d="text" onclick="openDrawer('text')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span data-t="tbText">Text</span></button>
-      <button class="tb-item tap" data-d="audio" onclick="openDrawer('audio')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-t="tbAudio">Music</span></button>
-      <button class="tb-item tap" data-d="speed" onclick="openDrawer('speed')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/></svg><span data-t="tbSpeed">Speed</span></button>
-      <button class="tb-item tap" data-d="fx" onclick="openDrawer('fx')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/></svg><span data-t="tbStyle">Style</span></button>
-      <button class="tb-item tap pro-only" data-d="edit" onclick="openDrawer('edit')"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><path d="M20 4L8.5 15.5"/></svg><span>Trim</span></button>
-      <button class="tb-item tap pro-only" data-d="anim" onclick="openDrawer('anim')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></svg><span>Motion</span></button>
-      <button class="tb-item tap pro-only" data-d="code" onclick="openDrawer('code')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg><span>DNA</span></button>
-    </div>
-
-    <!-- DRAWERS -->
-    <div class="drawer" id="drawer-media">
-      <div class="d-head"><span id="mediaTitle">Replace Photo / Video (S1)</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <label class="d-btn primary tap">Upload Photo / Video<input type="file" accept="image/*,video/*" hidden onchange="uploadMedia(this,'bg')" /></label>
-        <select class="s-select" style="margin:0;" id="builtInBg" onchange="setBuiltInBg(this.value)">
-          <option value="none">Built-in BG: Gradient</option>
-          <option value="neon">Neon Cyber Grid</option>
-          <option value="sunset">Golden Sunset</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-text">
-      <div class="d-head"><span>Text & Watermark</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <input type="text" class="s-input" style="margin:0;" id="scText" placeholder="Main Text" oninput="updateSceneText()" />
-        <input type="text" class="s-input" style="margin:0;" id="scSub" placeholder="Subtitle" oninput="updateSceneText()" />
-      </div>
-      <input type="text" class="s-input" style="margin:0;" id="wmText" value="@ANJANI" placeholder="Watermark" oninput="updateFX()" />
-    </div>
-
-    <div class="drawer" id="drawer-audio">
-      <div class="d-head"><span>Music & Free Built-in Beats</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <label class="d-btn primary tap">Phone MP3<input type="file" accept="audio/*,video/*" hidden onchange="uploadAudio(this)" /></label>
-        <select class="s-select" style="margin:0;" id="freeBeatSel" onchange="setBuiltInBeat(this.value)">
-          <option value="none">Free Beat: OFF</option>
-          <option value="phonk">Phonk Bass Drop</option>
-          <option value="lofi">Lo-Fi Chill</option>
-          <option value="piano">Sad Piano</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-speed">
-      <div class="d-head"><span>Slow-Mo & Fast Speed</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <button class="d-btn tap" onclick="updateSpeed(0.5)">0.5x Slow</button>
-        <button class="d-btn primary tap" onclick="updateSpeed(1.0)">1.0x Normal</button>
-        <button class="d-btn tap" onclick="updateSpeed(1.5)">1.5x Fast</button>
-        <button class="d-btn tap" onclick="updateSpeed(2.0)">2.0x</button>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-fx">
-      <div class="d-head"><span>Look & Particles</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <select class="s-select" style="margin:0;" id="lutSelect" onchange="updateFX()"><option value="none">Look: Clean</option><option value="pastel">Pastel Anime</option><option value="golden">Golden Hour</option><option value="moody">Sad Moody</option><option value="cyber">Neon Cyber</option></select>
-        <select class="s-select" style="margin:0;" id="scParticles" onchange="updateFX()"><option value="sakura">Sakura</option><option value="bokeh">Bokeh</option><option value="embers">Embers</option><option value="none">Off</option></select>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-edit">
-      <div class="d-head"><span id="editTitle">Trim Duration</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <input type="range" id="trimDur" min="1" max="15" step="0.5" value="4" oninput="updateSceneDur(this.value)" />
-    </div>
-
-    <div class="drawer" id="drawer-anim">
-      <div class="d-head"><span>Camera & Transition</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <select class="s-select" style="margin:0;" id="scAnim" onchange="updateAnimTrans()"><option value="breathing">Breathing</option><option value="zoom_in">Zoom In</option><option value="none">Static</option></select>
-        <select class="s-select" style="margin:0;" id="scTrans" onchange="updateAnimTrans()"><option value="impact">Impact Frame</option><option value="flash">White Flash</option><option value="fade">Fade</option><option value="none">Cut</option></select>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-code">
-      <div class="d-head"><span>Preset DNA Code</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <textarea class="s-area" style="font-family:monospace;font-size:10px;" id="jsonBox"></textarea>
-      <div class="d-row"><button class="d-btn primary tap" onclick="applyJSON()">Apply</button><button class="d-btn tap" onclick="copyDNA()">Copy DNA</button></div>
-    </div>
-  </div>
-
-  <!-- GUIDE & FEEDBACK MODALS -->
-  <div id="guideModal" class="modal-bg center" onclick="if(event.target===this) closeGuide()">
-    <div class="sheet" style="text-align:center;">
-      <div style="font-size:10px;font-weight:800;color:var(--cyan);margin-bottom:4px;" id="gStep">STEP 1 OF 3</div>
-      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;" id="gTitle">Welcome</h3>
-      <p style="font-size:12px;color:var(--muted);line-height:1.5;min-height:50px;" id="gDesc"></p>
-      <div class="d-row" style="margin-top:12px;"><button class="d-btn tap" id="gPrev" onclick="stepGuide(-1)">Prev</button><button class="d-btn primary tap" id="gNext" onclick="stepGuide(1)">Next</button></div>
-    </div>
-  </div>
-
-  <div id="fbModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
-    <div class="sheet">
-      <div class="d-head" style="margin-bottom:9px;"><span>Report Bug / Give Suggestion</span><button class="done-btn tap" onclick="document.getElementById('fbModal').classList.remove('open')">Close</button></div>
-      <div class="tab-bar"><div class="tab-btn active" id="tabBug" onclick="setFbType('bug')">Bug Report</div><div class="tab-btn" id="tabIdea" onclick="setFbType('idea')">Suggestion</div></div>
-      <textarea class="s-area" id="fbText" placeholder="Apna sujhav ya problem yahan likhein..."></textarea>
-      <div class="d-row"><button class="d-btn tap" onclick="submitFeedback('copy')">Save & Copy</button><button class="d-btn primary tap" onclick="submitFeedback('wa')">Send WhatsApp</button></div>
-    </div>
-  </div>
-
-  <div id="shareModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
-    <div class="sheet" style="text-align:center;">
-      <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">Video Ready</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Video ban gaya hai. Save karein ya share karein.</p>
-      <div class="d-row"><button class="d-btn tap" onclick="downloadLastExport()">Save File</button><button class="d-btn primary tap" onclick="shareLastExport()">Share</button></div>
-    </div>
-  </div>
-
-  <script src="cloner.js"></script>
-  <script src="studio.js"></script>
-</body>
-</html>                                                                                                                                                                                                  </html>
-    
+<script>
+setTimeout(()=>{let s=document.getElementById('splash');if(s){s.classList.add('hide');setTimeout(()=>s.style.display='none',300)}},650);
+const cl=o=>JSON.parse(JSON.stringify(o));
+const TPLS={
+  pastel:{title:'Pastel Aesthetic',grad:'linear-gradient(135deg,#ff9a9e,#fecfef)',wm:'@ANJANI',lut:'pastel',scenes:[{id:'S1',dur:4,spd:1,rot:0,an:'breath',tr:'flash',bg:['#FFFDFE','#FFD9E8'],text:'CODEREEL',sub:'Pro Studio',pt:'sakura'},{id:'S2',dur:4,spd:1,rot:0,an:'none',tr:'fade',bg:['#08080c','#000'],text:'@ANJANI',sub:'',pt:'none'}]},
+  anime:{title:'Anime Impact',grad:'linear-gradient(135deg,#7c3aed,#ec4899)',wm:'@ANJANI',lut:'cyber',scenes:[{id:'S1',dur:3,spd:1.25,rot:0,an:'zoom',tr:'impact',bg:['#1e1b4b','#701a75'],text:'AWAKEN',sub:'NEXT LEVEL',pt:'embers'},{id:'S2',dur:3.5,spd:.5,rot:0,an:'breath',tr:'impact',bg:['#0f172a','#0284c7'],text:'SLOW-MO',sub:'',pt:'embers'}]},
+  shayari:{title:'Sad Shayari',grad:'linear-gradient(135deg,#0f172a,#3730a3)',wm:'@ANJANI',lut:'moody',scenes:[{id:'S1',dur:4.5,spd:.75,rot:0,an:'breath',tr:'fade',bg:['#090d16','#1e1b4b'],text:'KUCH YAADEIN',sub:'Hamesha rehti hain...',pt:'bokeh'},{id:'S2',dur:4,spd:1,rot:0,an:'none',tr:'fade',bg:['#020617','#000'],text:'@ANJANI',sub:'',pt:'none'}]}
+};
+const TXT={en:{cb:'AI REFERENCE CLONER',ct:'Clone Reference Video',cd:'Upload video—get scene cuts, AI prompts & auto-edit',pt:'Auto-Fit Photos',pd:'Pick photos, auto beat edit',nt:'Blank Studio',nd:'Edit manually',ds:'Saved Drafts',ts:'1-Click Templates',sp:'Split',bm:'Media',bt:'Text',ba:'Music',bs:'Speed',bf:'Style'},hi:{cb:'REFERENCE VIDEO CLONER',ct:'Instagram Video Clone Karein',cd:'Video daalein—app cuts pakad kar AI prompts dega aur edit kar dega',pt:'Photo Se Video',pd:'Photos chunein, auto beat edit',nt:'Naya Project',nd:'Khud se edit karein',ds:'Saved Drafts',ts:'1-Click Templates',sp:'Kaatein',bm:'Photo',bt:'Likhein',ba:'Gaana',bs:'Slow/Fast',bf:'Filter'}};
+let lang='hi',pm=false,P=cl(TPLS.pastel),med={},playing=false,currentTime=0,lastTs=0,idx=0,aud=null,beat='none',bTmr=null,actx=null,bgGrid='none',undoS=[],fbT='bug',blob=null,refF=null,clSc=[],clMed={},slF=[],rIdx=0,selR='9:16';
+const ratios=[['9:16',540,960],['16:9',960,540],['1:1',720,720],['4:5',576,720]],cv=document.getElementById('cv'),ctx=cv.getContext('2d'),parts=Array.from({length:30},()=>({x:Math.random()*960,y:Math.random()*960,r:3+Math.random()*4,vx:-.7-Math.random()*.7,vy:.9+Math.random()*1.4,a:Math.random()*6.28}));
+const PL='<svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>',PA='<svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+const sc=()=>P.scenes[idx]||P.scenes[0],openM=id=>document.getElementById(id).classList.add('on'),clM=id=>document.getElementById(id).classList.remove('on');
+function fitCv(){let st=document.getElementById('stg');if(!st)return;let mh=Math.max(160,st.clientHeight-14),mw=Math.max(140,st.clientWidth-20),ar=cv.width/cv.height,h=mh,w=h*ar;if(w>mw){w=mw;h=w/ar}cv.style.width=Math.round(w)+'px';cv.style.height=Math.round(h)+'px'}
+window.addEventListener('resize',fitCv);
+function togLang(){lang=lang==='hi'?'en':'hi';document.getElementById('lPill').textContent=lang==='hi'?'English':'Hinglish';document.querySelectorAll('[data-t]').forEach(e=>{let k=e.getAttribute('data-t');if(TXT[lang][k])e.textContent=TXT[lang][k]})}
+function togMode(){pm=!pm;document.body.classList.toggle('pm',pm);document.getElementById('mPill').textContent=pm?'Pro Mode':'Easy';document.getElementById('emPill').textContent=pm?'Pro':'Easy'}
+const getD=()=>{try{return JSON.parse(localStorage.getItem('cr_final')||'[]')}catch(e){return[]}};
+function svD(){try{if(!P.uid)P.uid='u'+Date.now();let l=getD().filter(d=>d.uid!==P.uid);l.unshift({uid:P.uid,title:P.title||'Reel',grad:P.grad||'linear-gradient(135deg,#0f172a,#1e293b)',data:cl(P)});localStorage.setItem('cr_final',JSON.stringify(l.slice(0,6)));document.getElementById('sv').textContent='Saved'}catch(e){}}
+function renHome(){let d=getD(),ds=document.getElementById('drSec');ds.style.display=d.length?'block':'none';document.getElementById('drRow').innerHTML=d.map(x=>`<div class="tpl tap" style="background:${x.grad}" onclick="ldD('${x.uid}')"><button class="del-x" onclick="rmD(event,'${x.uid}')">×</button><b>${x.title}</b><span>${x.data.scenes.length} Scenes</span></div>`).join('');document.getElementById('tpRow').innerHTML=Object.keys(TPLS).map(k=>`<div class="tpl tap" style="background:${TPLS[k].grad}" onclick="ldT('${k}')"><b>${TPLS[k].title}</b><span>${TPLS[k].scenes.length} Scenes</span></div>`).join('')}
+function ldD(u){let f=getD().find(x=>x.uid===u);if(f){P=cl(f.data);med={};idx=0;currentTime=0;opEd()}}
+function rmD(e,u){e.stopPropagation();localStorage.setItem('cr_final',JSON.stringify(getD().filter(x=>x.uid!==u)));renHome()}
+function ldT(k){P=cl(TPLS[k]);P.uid='u'+Date.now();med={};idx=0;currentTime=0;svD();opEd()}
+function pkR(el){document.querySelectorAll('#rBox .rc').forEach(b=>b.classList.remove('on'));el.classList.add('on');selR=el.getAttribute('data-r')}
+function cycRatio(){rIdx=(rIdx+1)%ratios.length;let b=ratios[rIdx];cv.width=b[1];cv.height=b[2];document.getElementById('rPill').textContent=b[0];fitCv();draw()}
+function mkNew(){rIdx=Math.max(0,ratios.findIndex(r=>r[0]===selR));P=cl(TPLS.pastel);P.uid='u'+Date.now();P.title=document.getElementById('npN').value||'Reel';med={};idx=0;currentTime=0;let b=ratios[rIdx];cv.width=b[1];cv.height=b[2];document.getElementById('rPill').textContent=b[0];clM('newM');svD();opEd()}
+function opEd(){document.getElementById('homeScreen').classList.remove('on');document.getElementById('editorScreen').classList.add('on');try{history.pushState({e:1},'')}catch(e){}sync();setTimeout(()=>{fitCv();draw()},30)}
+function goHome(){playing=false;document.getElementById('plB').innerHTML=PL;if(aud)aud.pause();clearInterval(bTmr);clD();svD();renHome();document.getElementById('editorScreen').classList.remove('on');document.getElementById('homeScreen').classList.add('on')}
+window.addEventListener('popstate',()=>{let m=document.querySelector('.mbg.on');if(m)m.classList.remove('on');else if(document.querySelector('.drw.on'))clD();else if(document.getElementById('editorScreen').classList.contains('on'))goHome()});
+function opD(n){clD();let d=document.getElementById('d-'+n);if(d)d.classList.add('on');document.querySelectorAll('.tbi').forEach(b=>b.classList.toggle('on',b.getAttribute('data-d')===n))}
+function clD(){document.querySelectorAll('.drw').forEach(d=>d.classList.remove('on'));document.querySelectorAll('.tbi').forEach(b=>b.classList.remove('on'))}
+function togSZ(){document.getElementById('sz').classList.toggle('on');document.getElementById('szB').classList.toggle('on')}
+function sync(){let t=0;P.scenes.forEach((s,i)=>{s.id='S'+(i+1);s.st=+t.toFixed(2);s.dur=Math.max(1,+(s.dur||4));s.en=+(t+s.dur).toFixed(2);t=s.en});P.dur=t||4;document.getElementById('seek').max=P.dur;if(idx>=P.scenes.length)idx=P.scenes.length-1;let s=sc();document.getElementById('jBox').value=JSON.stringify(P);document.getElementById('durR').value=s.dur;document.getElementById('tx1').value=s.text||'';document.getElementById('tx2').value=s.sub||'';document.getElementById('wmi').value=P.wm||'@ANJANI';document.getElementById('lutS').value=P.lut||'none';document.getElementById('prtS').value=s.pt||'none';document.getElementById('anS').value=s.an||'breath';document.getElementById('trS').value=s.tr||'flash';document.getElementById('trk').innerHTML=P.scenes.map((x,i)=>`<div class="clip tap ${i===idx?'on':''}" style="background:linear-gradient(135deg,${x.bg[0]},${x.bg[1]})" onclick="jmp(${i})"><span>${x.id} • ${x.spd||1}x</span><span>${x.dur.toFixed(1)}s</span></div>`).join('')+`<div class="addc tap" onclick="addSc()">+</div>`}
+const pU=()=>{undoS.push(JSON.stringify(P));if(undoS.length>12)undoS.shift()};
+function undo(){if(!undoS.length)return;P=JSON.parse(undoS.pop());sync();draw()}
+function jmp(i){idx=i;currentTime=P.scenes[i].st+.25;document.getElementById('seek').value=currentTime;sync();draw()}
+function addSc(){pU();P.scenes.push({id:'S',dur:4,spd:1,rot:0,an:'breath',tr:'flash',bg:['#1e1b4b','#4c1d95'],text:'NEW SCENE',sub:'',pt:'bokeh'});idx=P.scenes.length-1;sync();svD();draw()}
+function splitSc(){let s=sc();if(s.dur<=1.4){alert('Kam se kam 1.5s scene chahiye');return}pU();let c=+(s.dur/2).toFixed(1),p2=cl(s);p2.dur=+(s.dur-c).toFixed(1);s.dur=c;P.scenes.splice(idx+1,0,p2);sync();svD();draw()}
+function rotSc(){pU();sc().rot=((sc().rot||0)+90)%360;svD();draw()}
+function dupSc(){pU();P.scenes.splice(idx+1,0,cl(sc()));idx++;sync();svD();draw()}
+function delSc(){if(P.scenes.length<=1)return;pU();P.scenes.splice(idx,1);idx=Math.max(0,idx-1);currentTime=P.scenes[idx].st;sync();svD();draw()}
+function setSpd(v){pU();sc().spd=v;sync();svD();draw()}
+function upMed(inp){let f=inp.files&&inp.files[0];if(!f)return;let u=URL.createObjectURL(f);if(f.type.startsWith('video/')){let v=document.createElement('video');v.src=u;v.loop=true;v.muted=true;v.playsInline=true;v.play();med[idx]=v}else{let im=new Image();im.onload=draw;im.src=u;med[idx]=im}}
+function upAud(inp){let f=inp.files&&inp.files[0];if(!f)return;if(aud)aud.pause();aud=new Audio(URL.createObjectURL(f));document.getElementById('albl').textContent='Audio: '+f.name}
+function setBeat(v){beat=v;if(v!=='none')document.getElementById('albl').textContent='Beat: '+v.toUpperCase();clearInterval(bTmr);if(!playing||beat==='none')return;let AC=window.AudioContext||window.webkitAudioContext;if(!actx&&AC)actx=new AC();let st=0,ns=beat==='phonk'?[110,110,146,130]:[220,261,329,293];bTmr=setInterval(()=>{if(!actx)return;let o=actx.createOscillator(),g=actx.createGain();o.type=beat==='phonk'?'sawtooth':'sine';o.frequency.value=ns[st%4];g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.25);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.25);st++},beat==='phonk'?420:550)}
+function togPlay(){playing=!playing;document.getElementById('plB').innerHTML=playing?PA:PL;if(aud){if(playing){aud.currentTime=currentTime;aud.play()}else aud.pause()}setBeat(beat)}
+function appJ(){try{let p=JSON.parse(document.getElementById('jBox').value);if(p.scenes){P=p;idx=0;currentTime=0;sync();clD()}}catch(e){alert('Invalid Code')}}
+function cpyJ(){if(navigator.clipboard)navigator.clipboard.writeText(JSON.stringify(P));alert('DNA Copied!')}
+function openCloner(){refF=null;clSc=[];clMed={};document.getElementById('clList').innerHTML='';document.getElementById('clGo').style.display='none';openM('clM')}
+function onRefV(inp){refF=inp.files&&inp.files[0];if(refF){document.getElementById('rvL').childNodes[0].nodeValue='Loaded: '+refF.name;genCl()}}
+function genCl(){let ch=document.getElementById('clChg').value.trim()||'anime warrior, glowing neon city';let mk=d=>{let n=d<=8?3:4,st=+(Math.min(24,Math.max(6,d||10))/n).toFixed(1);clSc=[];let ps=['wide shot, '+ch,'action close-up, '+ch,'slow-mo power pose, '+ch,'dramatic outro, '+ch];document.getElementById('clList').innerHTML=Array.from({length:n},(_,i)=>{clSc.push({id:'S'+(i+1),dur:st,spd:i===2?.75:1,rot:0,an:'breath',tr:i===2?'impact':'flash',bg:['#130926','#3b0764'],text:i===0?'CLONE EDIT':'',sub:'',pt:'embers',pr:ps[i]});return`<div class="citem"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--cy);font-weight:800"><span>Scene ${i+1} (${st}s)</span><span id="cs${i}">Empty</span></div><div class="cpr">${ps[i]}</div><div class="drow"><button class="btn tap" onclick="navigator.clipboard?.writeText('${ps[i].replace(/'/g,'')}');alert('Prompt Copied!')">Copy Prompt</button><label class="btn cy tap">Upload Clip<input type="file" accept="image/*,video/*" hidden onchange="setClM(this,${i})"/></label></div></div>`}).join('');document.getElementById('clGo').style.display='block'};if(refF){let v=document.createElement('video');v.src=URL.createObjectURL(refF);v.onloadedmetadata=()=>mk(v.duration);v.onerror=()=>mk(10)}else mk(10)}
+function setClM(inp,i){let f=inp.files&&inp.files[0];if(!f)return;let u=URL.createObjectURL(f);if(f.type.startsWith('video/')){let v=document.createElement('video');v.src=u;v.loop=true;v.muted=true;v.playsInline=true;v.play();clMed[i]=v}else{let im=new Image();im.src=u;clMed[i]=im}document.getElementById('cs'+i).textContent='Ready'}
+function goCl(){P={uid:'c'+Date.now(),title:'Cloned Reel',grad:'linear-gradient(135deg,#6d28d9,#ec4899)',wm:'@ANJANI',lut:'cyber',scenes:clSc};med=clMed;idx=0;currentTime=0;if(refF){if(aud)aud.pause();aud=new Audio(URL.createObjectURL(refF));document.getElementById('albl').textContent='Ref Audio: '+refF.name}clM('clM');svD();opEd()}
+function openSlide(){slF=[];document.getElementById('mpL').childNodes[0].nodeValue='Select Photos (2-10)';openM('slM')}
+function goSl(){if(!slF.length){alert('Photos chunein');return}let t=document.getElementById('slT').value.trim();med={};let scs=slF.map((f,i)=>{let im=new Image();im.src=URL.createObjectURL(f);med[i]=im;return{id:'S'+(i+1),dur:2.5,spd:1,rot:0,an:'zoom',tr:i?'flash':'none',bg:['#111827','#1e1b4b'],text:i===0?t:'',sub:'',pt:'sakura'}});P={uid:'s'+Date.now(),title:t||'Photo Reel',grad:'linear-gradient(135deg,#0d9488,#2563eb)',wm:'@ANJANI',lut:'pastel',scenes:scs};idx=0;currentTime=0;clM('slM');svD();opEd()}
+const GS=[{t:'1. Reference Cloner',d:'Instagram video daalein—app cuts pakad kar AI prompts dega aur video edit kar dega.'},{t:'2. Photo Se Video',d:'Ek saath kai photos chunein, app khud beat transitions ke saath video banayega.'},{t:'3. Rotate & Home',d:'Tedhi video ko Rotate 90° se seedha karein aur upar ← Home se wapas jayein.'}];let gI=0;
+function openG(i){gI=i;stG(0);openM('gM')}function stG(d){gI=Math.max(0,gI+d);if(gI>=GS.length){clM('gM');return}document.getElementById('gS').textContent=(gI+1)+'/3';document.getElementById('gT').textContent=GS[gI].t;document.getElementById('gD').textContent=GS[gI].d}
+function sndFb(w){let x=document.getElementById('fbX').value.trim();if(!x)return;let m='[CodeReel '+fbT.toUpperCase()+'] '+x;navigator.clipboard?.writeText(m);document.getElementById('fbX').value='';clM('fbM');if(w)window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank');else alert('Copied!')}
+function draw(){let W=cv.width,H=cv.height,si=P.scenes.findIndex(s=>currentTime>=s.st&&currentTime<s.en);if(si<0)si=P.scenes.length-1;let s=P.scenes[si],lt=Math.max(0,currentTime-s.st),zm=s.an==='zoom'?1+lt*.03*(s.spd||1):s.an==='breath'?1.04+Math.sin(currentTime*1.6)*.025:1;ctx.save();ctx.filter=P.lut==='pastel'?'saturate(1.2)':P.lut==='golden'?'sepia(.3)':P.lut==='moody'?'brightness(.88)':P.lut==='cyber'?'saturate(1.5)':'none';let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,s.bg[0]);g.addColorStop(1,s.bg[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);if(bgGrid==='neon'){ctx.strokeStyle='rgba(0,229,195,.2)';for(let x=0;x<W;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}}let m=med[si];if(m){let iw=m.videoWidth||m.naturalWidth||W,ih=m.videoHeight||m.naturalHeight||H,dg=s.rot||0,sw=dg%180!==0,rw=sw?H:W,rh=sw?W:H,sc2=Math.min(rw/iw,rh/ih)*zm;ctx.save();ctx.translate(W/2,H/2);ctx.rotate(dg*Math.PI/180);ctx.drawImage(m,-iw*sc2/2,-ih*sc2/2,iw*sc2,ih*sc2);ctx.restore()}if(s.pt&&s.pt!=='none')parts.forEach(p=>{if(playing){p.x=(p.x+p.vx*(s.spd||1)+W)%W;p.y=(p.y+p.vy*(s.spd||1))%H}ctx.fillStyle=s.pt==='sakura'?'rgba(255,130,178,.8)':s.pt==='embers'?'rgba(255,135,35,.85)':'rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*.65,p.a,0,Math.PI*2);ctx.fill()});ctx.filter='none';if(s.text){ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 32px system-ui';ctx.fillText(s.text,W/2,H*.49)}if(s.sub){ctx.fillStyle='rgba(255,255,255,.85)';ctx.textAlign='center';ctx.font='600 17px system-ui';ctx.fillText(s.sub,W/2,H*.54)}if(playing&&s.tr==='impact'&&lt<.18){ctx.fillStyle=`rgba(255,255,255,${.75*(1-lt/.18)})`;ctx.fillRect(0,0,W,H)}else if(playing&&s.tr==='flash'&&lt<.22&&si>0){ctx.fillStyle=`rgba(255,245,250,${.7*(1-lt/.22)})`;ctx.fillRect(0,0,W,H)}if(P.wm){ctx.fillStyle='rgba(255,255,255,.45)';ctx.font='700 13px system-ui';ctx.textAlign='right';ctx.fillText(P.wm,W-16,H-16)}ctx.restore()}
+function dlV(){if(!blob)return;let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CodeReel_Pro.webm';a.click()}
+function shV(){if(!blob)return;try{let f=new File([blob],'CodeReel_Pro.webm',{type:'video/webm'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:P.title});return}}catch(e){}dlV()}
+function expVid(){try{let r=new MediaRecorder(cv.captureStream(30),{mimeType:'video/webm'}),c=[];r.ondataavailable=e=>{if(e.data.size)c.push(e.data)};r.onstop=()=>{blob=new Blob(c,{type:'video/webm'});document.getElementById('expB').textContent='Save';openM('shM')};currentTime=0;if(!playing)togPlay();r.start();document.getElementById('expB').textContent='REC...';setTimeout(()=>{if(r.state!=='inactive')r.stop();if(playing)togPlay()},P.dur*1000)}catch(e){alert('Chrome mein try karein')}}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function loop(ts){if(playing){currentTime+=lastTs?(ts-lastTs)/1000:0;if(currentTime>=P.dur)currentTime=0;document.getElementById('seek').value=currentTime}lastTs=ts;document.getElementById('tlbl').textContent=fmt(currentTime)+' / '+fmt(P.dur);draw();requestAnimationFrame(loop)}
