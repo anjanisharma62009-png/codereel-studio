@@ -3,72 +3,143 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>CodeReel Studio</title>
+<title>CodeReel Studio V2</title>
 <style>
   :root {
-    --bg: #0a0a0f; --card: #14141d; --card2: #1c1c29; --border: #2a2a3d;
-    --accent: #00e5a0; --pink: #ff4d8d; --text: #f3f4f6; --muted: #9ca3af;
+    --bg: #07070c; --glass: rgba(20, 20, 32, 0.85); --card: #131320; --card2: #1b1b2e;
+    --border: rgba(255, 255, 255, 0.09); --accent: #00f0a8; --pink: #ff3e8a;
+    --text: #f8fafc; --muted: #94a3b8;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: radial-gradient(circle at top, #151528 0%, var(--bg) 60%); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* SPLASH SCREEN */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999; background: #06080f;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  #splash.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+  .splash-logo {
+    width: 110px; height: 110px; filter: drop-shadow(0 0 24px rgba(0, 240, 168, 0.45));
+    animation: logoPop 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes logoPop {
+    0% { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+    60% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .splash-title {
+    margin-top: 18px; font-size: 24px; font-weight: 900; letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--pink), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.8s 0.3s both;
+  }
+  .splash-sub { font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 4px; text-transform: uppercase; animation: fadeUp 0.8s 0.5s both; }
+  .splash-bar { width: 170px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; margin-top: 24px; overflow: hidden; }
+  .splash-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--pink), var(--accent)); animation: loadBar 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+  @keyframes loadBar { to { width: 100%; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HEADER */
   header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+    background: var(--glass); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
   }
-  .brand { font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
+  .brand-wrap { display: flex; align-items: center; gap: 8px; }
+  .brand { font-weight: 900; font-size: 15px; letter-spacing: 0.4px; }
   .brand span { color: var(--accent); }
-  .top-actions { display: flex; gap: 8px; }
+  .badge { font-size: 9px; background: rgba(0,240,168,0.15); color: var(--accent); border: 1px solid rgba(0,240,168,0.35); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
+  .top-actions { display: flex; gap: 6px; }
+
   button {
-    border: none; border-radius: 10px; padding: 8px 12px; font-weight: 700;
-    font-size: 12px; cursor: pointer; transition: 0.15s;
+    border: none; border-radius: 10px; padding: 7px 11px; font-weight: 700; font-size: 11px;
+    cursor: pointer; transition: transform 0.12s, opacity 0.15s;
   }
-  .btn-primary { background: var(--accent); color: #05140e; }
-  .btn-pink { background: var(--pink); color: #fff; }
+  button:active { transform: scale(0.95); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #00c48c); color: #04150e; }
+  .btn-pink { background: linear-gradient(135deg, var(--pink), #d91b68); color: #fff; box-shadow: 0 4px 14px rgba(255,62,138,0.35); }
   .btn-dark { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+
+  /* STAGE */
   .stage-wrap {
     flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 10px; position: relative; min-height: 0;
+    padding: 8px 10px 4px; min-height: 0; position: relative;
   }
   canvas {
-    max-height: 100%; max-width: 100%; aspect-ratio: 9/16;
-    background: #000; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    max-height: 100%; max-width: 100%; background: #000; border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.08);
   }
   .transport {
-    display: flex; align-items: center; gap: 10px; width: 100%; max-width: 340px; margin-top: 8px;
+    display: flex; align-items: center; gap: 8px; width: 100%; max-width: 380px; margin-top: 6px;
   }
-  .transport input[type=range] { flex: 1; accent-color: var(--accent); }
-  .time-lbl { font-size: 11px; color: var(--muted); min-width: 68px; text-align: right; }
+  .transport input[type=range] { flex: 1; accent-color: var(--accent); height: 4px; }
+  .time-lbl { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 66px; text-align: right; }
+
+  /* TIMELINE STRIP */
+  .timeline {
+    display: flex; gap: 5px; width: 100%; max-width: 380px; margin-top: 6px;
+    overflow-x: auto; padding-bottom: 2px;
+  }
+  .tl-block {
+    flex: 1; min-width: 58px; padding: 5px 6px; border-radius: 8px; font-size: 10px; font-weight: 700;
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted); text-align: center; cursor: pointer;
+  }
+  .tl-block.active { border-color: var(--accent); color: #fff; background: rgba(0,240,168,0.14); }
+
+  /* PANEL */
   .panel {
-    height: 36dvh; background: var(--card); border-top: 1px solid var(--border);
-    overflow-y: auto; padding: 12px;
+    height: 33dvh; background: var(--card); border-top: 1px solid var(--border);
+    overflow-y: auto; padding: 10px 12px;
   }
-  .tabs {
-    display: flex; background: #0d0d14; border-top: 1px solid var(--border);
-  }
-  .tab {
-    flex: 1; padding: 11px 4px; text-align: center; font-size: 11px; font-weight: 700;
-    color: var(--muted); background: transparent; border-radius: 0;
-  }
-  .tab.active { color: var(--accent); border-top: 2px solid var(--accent); background: var(--card); }
-  .section { display: none; flex-direction: column; gap: 10px; }
+  .section { display: none; flex-direction: column; gap: 9px; animation: fadeUp 0.2s ease; }
   .section.active { display: flex; }
-  textarea, select, input[type=text], input[type=number] {
-    width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 10px; padding: 9px; font-size: 12px;
-  }
-  textarea { min-height: 100px; font-family: monospace; }
+  .card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
   .row { display: flex; gap: 8px; align-items: center; }
   .row > * { flex: 1; }
-  .chip { font-size: 11px; color: var(--muted); margin-bottom: 3px; display: block; }
-  .card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-  .score-box { font-size: 28px; font-weight: 900; color: var(--accent); }
+  .chip { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; display: block; }
+  textarea, select, input[type=text], input[type=number] {
+    width: 100%; background: #0e0e18; color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 8px; font-size: 12px; outline: none;
+  }
+  textarea { min-height: 82px; font-family: monospace; font-size: 11px; }
+  input[type=range] { width: 100%; accent-color: var(--pink); }
+
+  /* BOTTOM NAV */
+  .tabs { display: flex; background: #090910; border-top: 1px solid var(--border); }
+  .tab {
+    flex: 1; padding: 10px 2px; text-align: center; font-size: 10px; font-weight: 700;
+    color: var(--muted); background: transparent; border-radius: 0;
+  }
+  .tab.active { color: var(--accent); border-top: 2px solid var(--accent); background: rgba(0,240,168,0.06); }
+  .score-box { font-size: 26px; font-weight: 900; color: var(--accent); }
 </style>
 </head>
 <body>
 
+<!-- PREMIUM SPLASH SCREEN -->
+<div id="splash">
+  <svg class="splash-logo" viewBox="0 0 120 120" fill="none">
+    <defs>
+      <linearGradient id="g1" x1="15" y1="60" x2="105" y2="60" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ff3e8a"/><stop offset="1" stop-color="#00f0a8"/>
+      </linearGradient>
+    </defs>
+    <rect x="16" y="56" width="88" height="8" rx="4" fill="url(#g1)"/>
+    <path d="M44 50 L62 24 C70 13 88 18 85 32 L78 50" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M76 70 L58 96 C50 107 32 102 35 88 L42 70" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+  <div class="splash-title">CodeReel Studio</div>
+  <div class="splash-sub">Pro Edition • V2.0</div>
+  <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
 <header>
-  <div class="brand">Code<span>Reel</span> Studio</div>
+  <div class="brand-wrap">
+    <div class="brand">Code<span>Reel</span></div>
+    <span class="badge">V2 PRO</span>
+  </div>
   <div class="top-actions">
+    <button class="btn-dark" id="ratioBtn">9:16</button>
     <button class="btn-dark" id="modeBtn">2D Flat</button>
     <button class="btn-pink" id="exportBtn">Export</button>
   </div>
@@ -81,154 +152,223 @@
     <input type="range" id="seek" min="0" max="19" step="0.05" value="0" />
     <div class="time-lbl" id="timeLbl">0.0s / 19.0s</div>
   </div>
+  <div class="timeline" id="timeline"></div>
 </div>
 
 <div class="panel">
-  <!-- TAB 1: CODE & PRESETS -->
+  <!-- TAB 1: PRESETS & CODE -->
   <div class="section active" id="tab-code">
     <div class="row">
       <select id="presetSelect">
-        <option value="sakura">1. Pastel Sakura — Pure 2D Flat (19s)</option>
+        <option value="sakura">1. Pastel Sakura — 2D Flat (19s)</option>
         <option value="sajaniya">2. Sun Re Sajaniya — 3D Parallax (24s)</option>
         <option value="tiranga">3. 26/11 Tiranga Tribute (24s)</option>
         <option value="lofi">4. Midnight Lo-Fi Shayari (18s)</option>
+        <option value="phonk">5. Viral Phonk Flash Edit (15s)</option>
+        <option value="golden">6. Golden Hour Aesthetic (20s)</option>
       </select>
-      <button class="btn-dark" id="copyPromptBtn" style="flex:0.6;">Copy AI Prompt</button>
+      <button class="btn-dark" id="copyPromptBtn" style="flex:0.55;">AI Prompt</button>
     </div>
     <textarea id="jsonBox" placeholder="AI se mila JSON code yahan paste karein..."></textarea>
     <div class="row">
-      <button class="btn-primary" id="applyJsonBtn">▶ Apply & Play Code</button>
+      <button class="btn-primary" id="applyJsonBtn">▶ Apply & Play</button>
       <button class="btn-dark" id="copyJsonBtn">Copy JSON</button>
     </div>
   </div>
 
-  <!-- TAB 2: MEDIA (IMG / GIF / VIDEO) -->
+  <!-- TAB 2: SCENE EDITOR -->
+  <div class="section" id="tab-edit">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="chip" id="editSceneLbl" style="margin:0;">Editing Scene S1</span>
+        <button class="btn-primary" id="addSceneBtn" style="flex:0.5;">+ Add Scene</button>
+      </div>
+      <div class="row">
+        <input type="text" id="scText" placeholder="Main Heading Text" />
+        <input type="text" id="scSub" placeholder="Subtitle / Lyrics" />
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <select id="scParticles">
+          <option value="sakura">Particles: Sakura</option>
+          <option value="bokeh">Particles: Bokeh</option>
+          <option value="embers">Particles: Embers</option>
+          <option value="none">Particles: OFF</option>
+        </select>
+        <button class="btn-dark" id="toggleFlashBtn">Flash: ON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MEDIA (IMG/GIF/VIDEO) -->
   <div class="section" id="tab-media">
     <div class="card">
-      <span class="chip">Scene Select (Photo, GIF, ya MP4 Video upload karein)</span>
-      <select id="mediaSceneIdx"></select>
+      <span class="chip">Upload Photo, GIF, ya Video (Active Scene)</span>
+      <div class="row">
+        <label class="btn-dark" style="text-align:center; padding:9px; border-radius:9px; cursor:pointer;">
+          🖼️ Upload BG <input type="file" id="bgFile" accept="image/*,video/*" hidden />
+        </label>
+        <label class="btn-dark" style="text-align:center; padding:9px; border-radius:9px; cursor:pointer;">
+          🧍 Upload Character <input type="file" id="charFile" accept="image/*,video/*" hidden />
+        </label>
+      </div>
       <div class="row" style="margin-top:8px;">
-        <label class="btn-dark" style="text-align:center; padding:9px; border-radius:10px; cursor:pointer;">
-          + Upload BG
-          <input type="file" id="bgFile" accept="image/*,video/*" hidden />
-        </label>
-        <label class="btn-dark" style="text-align:center; padding:9px; border-radius:10px; cursor:pointer;">
-          + Upload Character
-          <input type="file" id="charFile" accept="image/*,video/*" hidden />
-        </label>
+        <div><span class="chip">Char Scale</span><input type="range" id="charScale" min="50" max="150" value="100" /></div>
+        <div><span class="chip">Char Y-Pos</span><input type="range" id="charY" min="-150" max="150" value="0" /></div>
       </div>
     </div>
     <div class="card">
-      <span class="chip">Smart BG Remover (Character Layer)</span>
+      <span class="chip">Smart BG Remover (Chroma Key)</span>
       <div class="row">
         <select id="chromaMode">
-          <option value="none">OFF</option>
-          <option value="green">Green Screen (#00FF00)</option>
-          <option value="white">White BG (#FFFFFF)</option>
+          <option value="none">Chroma: OFF</option>
+          <option value="green">Green Screen</option>
+          <option value="white">White BG</option>
         </select>
         <input type="range" id="chromaSens" min="20" max="120" value="65" />
       </div>
     </div>
   </div>
 
-  <!-- TAB 3: FX, CAMERA & AUDIO -->
+  <!-- TAB 4: AUDIO & FX -->
   <div class="section" id="tab-fx">
     <div class="card">
-      <span class="chip">Soundtrack (MP3 / MP4 Audio)</span>
+      <span class="chip">Audio Studio (Upload MP3/MP4 ya Built-in Synth)</span>
       <div class="row">
-        <label class="btn-dark" style="text-align:center; padding:8px; border-radius:10px; cursor:pointer;">
-          🎵 Upload Audio
-          <input type="file" id="audioFile" accept="audio/*,video/*" hidden />
+        <label class="btn-primary" style="text-align:center; padding:8px; border-radius:9px; cursor:pointer;">
+          🎵 Upload Audio <input type="file" id="audioFile" accept="audio/*,video/*" hidden />
         </label>
-        <input type="number" id="audioOffset" value="0" min="0" placeholder="Start Sec" />
+        <button class="btn-dark" id="synthBtn">Synth Beat: OFF</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <div><span class="chip">Start Sec</span><input type="number" id="audioOffset" value="0" min="0" /></div>
+        <div><span class="chip">Volume</span><input type="range" id="audioVol" min="0" max="100" value="85" /></div>
       </div>
     </div>
     <div class="card">
-      <span class="chip">Watermark & Color Filter</span>
+      <span class="chip">Color Grading, Watermark & Safe Zone</span>
       <div class="row">
-        <input type="text" id="wmText" value="@ANJANI" placeholder="Watermark" />
         <select id="lutSelect">
-          <option value="none">Filter: Normal</option>
+          <option value="none">LUT: Normal</option>
           <option value="pastel">Pastel Anime</option>
           <option value="golden">Golden Hour</option>
           <option value="moody">Moody Dark</option>
+          <option value="cyber">Neon Cyber</option>
         </select>
+        <input type="text" id="wmText" value="@ANJANI" placeholder="Watermark" />
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <div><span class="chip">Vignette</span><input type="range" id="vignette" min="0" max="80" value="25" /></div>
+        <button class="btn-dark" id="safeZoneBtn" style="flex:0.7;">Safe Zone: OFF</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 4: VIRAL ANALYZER -->
+  <!-- TAB 5: VIRAL ANALYZER -->
   <div class="section" id="tab-viral">
     <div class="card">
       <div class="row">
         <div>
-          <span class="chip">Estimated Viral Readiness</span>
-          <div class="score-box" id="viralScore">88 / 100</div>
+          <span class="chip">Viral Readiness Score</span>
+          <div class="score-box" id="viralScore">90 / 100</div>
         </div>
         <button class="btn-primary" id="copyTagsBtn">Copy Hashtags</button>
       </div>
-      <p id="viralTips" style="font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5;"></p>
+      <p id="viralTips" style="font-size:11px; color:var(--muted); margin-top:8px; line-height:1.5;"></p>
     </div>
   </div>
 </div>
 
 <div class="tabs">
   <button class="tab active" data-t="tab-code">📋 Code</button>
+  <button class="tab" data-t="tab-edit">✏️ Edit</button>
   <button class="tab" data-t="tab-media">🖼️ Media</button>
-  <button class="tab" data-t="tab-fx">🎨 FX & Audio</button>
+  <button class="tab" data-t="tab-fx">🎵 FX/Audio</button>
   <button class="tab" data-t="tab-viral">🔥 Viral</button>
 </div>
 
 <script>
+// Web Audio UI Sound & Built-in Ambient Synth
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null, synthOn = false, synthTimer = null;
+function initAudio() { if (!actx) actx = new AudioCtx(); if (actx.state === 'suspended') actx.resume(); }
+function playTone(freq, dur=0.12, type='sine', vol=0.08) {
+  try {
+    initAudio();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, actx.currentTime);
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+  } catch(e) {}
+}
+function playClick() { playTone(520, 0.05, 'triangle', 0.05); }
+function playStartupChime() {
+  [440, 554.37, 659.25, 880].forEach((f, i) => setTimeout(() => playTone(f, 0.28, 'sine', 0.07), i * 85));
+}
+
+// Hide splash after animation
+setTimeout(() => document.getElementById('splash').classList.add('hide'), 1850);
+document.addEventListener('pointerdown', () => { playStartupChime(); }, { once: true });
+
 const PRESETS = {
   sakura: {
-    title: "Pastel Sakura — Pure 2D Flat",
-    duration: 19.0, mode: "2d_flat", watermark: "@ANJANI",
+    title: "Pastel Sakura 2D", duration: 19.0, mode: "2d_flat", watermark: "@ANJANI",
     scenes: [
       { id: "S1", start: 0, end: 4, bg: ["#FFFDFE","#FFD9E8"], text: "", sub: "", particles: "sakura", flash: true },
-      { id: "S2", start: 4, end: 13, bg: ["#FFFDFE","#FFD4E5"], text: "", sub: "", particles: "sakura", flash: false },
+      { id: "S2", start: 4, end: 13, bg: ["#FFFDFE","#FFD4E5"], text: "", sub: "", particles: "sakura", flash: true },
       { id: "S3", start: 13, end: 19, bg: ["#000000","#000000"], text: "@ANJANI", sub: "Follow for more edits", particles: "none", flash: false }
     ]
   },
   sajaniya: {
-    title: "Sun Re Sajaniya — 3D Parallax",
-    duration: 24.0, mode: "3d_parallax", watermark: "@ANJANI",
+    title: "Sun Re Sajaniya 3D", duration: 24.0, mode: "3d_parallax", watermark: "@ANJANI",
     scenes: [
       { id: "S1", start: 0, end: 6, bg: ["#2b1055","#7597de"], text: "SUN RE SAJANIYA", sub: "Tere sang duniya...", particles: "bokeh", flash: true },
       { id: "S2", start: 6, end: 12, bg: ["#42183a","#f2709c"], text: "HAR SU BAHAAR HAI", sub: "Jiya nahi jaye re...", particles: "sakura", flash: true },
       { id: "S3", start: 12, end: 18, bg: ["#0f172a","#312e81"], text: "TUMSE HI PYAAR HAI", sub: "Meri duniya mein teri tasveer...", particles: "bokeh", flash: true },
-      { id: "S4", start: 18, end: 24, bg: ["#111118","#000000"], text: "@ANJANI", sub: "Crafted with CodeReel", particles: "none", flash: false }
+      { id: "S4", start: 18, end: 24, bg: ["#090910","#000000"], text: "@ANJANI", sub: "Crafted in CodeReel V2", particles: "none", flash: false }
     ]
   },
   tiranga: {
-    title: "26/11 Tiranga Tribute",
-    duration: 24.0, mode: "3d_parallax", watermark: "@ANJANI",
+    title: "26/11 Tiranga Tribute", duration: 24.0, mode: "3d_parallax", watermark: "@ANJANI",
     scenes: [
       { id: "S1", start: 0, end: 8, bg: ["#0b0f19","#1e293b"], text: "26 / 11 MUMBAI", sub: "We Never Forget", particles: "embers", flash: true },
       { id: "S2", start: 8, end: 16, bg: ["#7c2d12","#134e4a"], text: "LEHRA KE JHOOME TIRANGA", sub: "Shat Shat Naman", particles: "embers", flash: true },
-      { id: "S3", start: 16, end: 24, bg: ["#050508","#000000"], text: "JAI HIND 🇮🇳", sub: "@ANJANI", particles: "none", flash: false }
+      { id: "S3", start: 16, end: 24, bg: ["#050508","#000000"], text: "JAI HIND", sub: "@ANJANI", particles: "none", flash: false }
     ]
   },
   lofi: {
-    title: "Midnight Lo-Fi Shayari",
-    duration: 18.0, mode: "2d_flat", watermark: "@ANJANI",
+    title: "Midnight Lo-Fi", duration: 18.0, mode: "2d_flat", watermark: "@ANJANI",
     scenes: [
       { id: "S1", start: 0, end: 9, bg: ["#090d16","#1e1b4b"], text: "KUCH LOG YAADON MEIN", sub: "Hamesha rehte hain...", particles: "bokeh", flash: true },
       { id: "S2", start: 9, end: 18, bg: ["#0f172a","#020617"], text: "BAS TUM AUR YEH SHAAM", sub: "@ANJANI", particles: "bokeh", flash: false }
+    ]
+  },
+  phonk: {
+    title: "Viral Phonk Flash", duration: 15.0, mode: "3d_parallax", watermark: "@ANJANI",
+    scenes: [
+      { id: "S1", start: 0, end: 5, bg: ["#1a001a","#4d0039"], text: "UNSTOPPABLE", sub: "LEVEL UP", particles: "embers", flash: true },
+      { id: "S2", start: 5, end: 10, bg: ["#001a2c","#004d66"], text: "NO LIMITS", sub: "KEEP GRINDING", particles: "embers", flash: true },
+      { id: "S3", start: 10, end: 15, bg: ["#050505","#111111"], text: "@ANJANI", sub: "DROP A LIKE", particles: "none", flash: true }
+    ]
+  },
+  golden: {
+    title: "Golden Hour", duration: 20.0, mode: "3d_parallax", watermark: "@ANJANI",
+    scenes: [
+      { id: "S1", start: 0, end: 10, bg: ["#451a03","#d97706"], text: "GOLDEN HOURS", sub: "Chasing sunsets...", particles: "bokeh", flash: true },
+      { id: "S2", start: 10, end: 20, bg: ["#78350f","#f59e0b"], text: "PURE VIBES ONLY", sub: "@ANJANI", particles: "bokeh", flash: false }
     ]
   }
 };
 
 let project = structuredClone(PRESETS.sakura);
-let mediaStore = {}; // { sceneIndex: { bg: el, char: el } }
-let playing = false, currentTime = 0, lastTs = 0;
-let audioEl = null;
+let mediaStore = {}, playing = false, currentTime = 0, lastTs = 0, activeSceneIdx = 0;
+let audioEl = null, safeZone = false, ratios = [[540,960,'9:16'], [720,720,'1:1'], [960,540,'16:9']], rIdx = 0;
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const offCv = document.createElement('canvas'), offCtx = offCv.getContext('2d', { willReadFrequently: true });
-const particles = Array.from({length: 36}, () => ({
-  x: Math.random()*540, y: Math.random()*960, r: 3+Math.random()*6,
-  vx: -0.6 - Math.random()*0.8, vy: 0.8 + Math.random()*1.4, a: Math.random()*6.28
+const particles = Array.from({length: 42}, () => ({
+  x: Math.random()*960, y: Math.random()*960, r: 3+Math.random()*6,
+  vx: -0.6 - Math.random()*0.9, vy: 0.8 + Math.random()*1.5, a: Math.random()*6.28
 }));
 
 function syncUI() {
@@ -236,207 +376,33 @@ function syncUI() {
   document.getElementById('seek').max = project.duration;
   document.getElementById('modeBtn').textContent = project.mode === '2d_flat' ? '2D Flat' : '3D Parallax';
   document.getElementById('wmText').value = project.watermark || '@ANJANI';
-  const sel = document.getElementById('mediaSceneIdx');
-  sel.innerHTML = project.scenes.map((s, i) => `<option value="${i}">${s.id} (${s.start}s - ${s.end}s)</option>`).join('');
+  renderTimeline();
+  loadSceneEditor(activeSceneIdx);
   updateViralScore();
 }
 
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = project.scenes.map((s, i) =>
+    `<div class="tl-block ${i===activeSceneIdx?'active':''}" onclick="jumpScene(${i})">${s.id} • ${(s.end-s.start).toFixed(0)}s</div>`
+  ).join('');
+}
+
+window.jumpScene = i => {
+  playClick(); activeSceneIdx = i; currentTime = project.scenes[i].start + 0.05;
+  document.getElementById('seek').value = currentTime;
+  renderTimeline(); loadSceneEditor(i); render(currentTime);
+};
+
+function loadSceneEditor(i) {
+  const s = project.scenes[i] || project.scenes[0];
+  document.getElementById('editSceneLbl').textContent = `Editing ${s.id} (${s.start}s–${s.end}s)`;
+  document.getElementById('scText').value = s.text || '';
+  document.getElementById('scSub').value = s.sub || '';
+  document.getElementById('scParticles').value = s.particles || 'none';
+  document.getElementById('toggleFlashBtn').textContent = `Flash: ${s.flash ? 'ON' : 'OFF'}`;
+}
+
 function updateViralScore() {
-  let score = 72;
-  if (project.duration >= 12 && project.duration <= 30) score += 12;
-  if (project.scenes.length >= 3) score += 8;
-  if (audioEl) score += 6;
-  score = Math.min(99, score);
-  document.getElementById('viralScore').textContent = `${score} / 100`;
-  document.getElementById('viralTips').textContent =
-    `Duration (${project.duration}s) Reels/Shorts ke liye ideal hai. First 3 seconds mein strong visual ya character reveal rakhein. Best posting time (IST): 7:30 PM – 9:00 PM.`;
-}
-
-function drawChroma(el, x, y, w, h) {
-  const mode = document.getElementById('chromaMode').value;
-  if (mode === 'none') { ctx.drawImage(el, x, y, w, h); return; }
-  offCv.width = 270; offCv.height = 480;
-  offCtx.drawImage(el, 0, 0, 270, 480);
-  const img = offCtx.getImageData(0, 0, 270, 480), d = img.data;
-  const sens = +document.getElementById('chromaSens').value;
-  for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], g = d[i+1], b = d[i+2];
-    if (mode === 'green' && g > 100 && g - Math.max(r, b) > (125 - sens)) d[i+3] = 0;
-    if (mode === 'white' && r > (255 - sens) && g > (255 - sens) && b > (255 - sens)) d[i+3] = 0;
-  }
-  offCtx.putImageData(img, 0, 0);
-  ctx.drawImage(offCv, x, y, w, h);
-}
-
-function render(t) {
-  const sIdx = Math.max(0, project.scenes.findIndex(s => t >= s.start && t < s.end));
-  const sc = project.scenes[sIdx] || project.scenes[project.scenes.length - 1];
-  const localT = Math.max(0, t - sc.start);
-  const is3D = project.mode === '3d_parallax';
-  const zoom = is3D ? 1 + (localT * 0.015) : 1;
-
-  ctx.save();
-  const lut = document.getElementById('lutSelect').value;
-  ctx.filter = lut === 'pastel' ? 'brightness(1.06) saturate(1.15)' :
-               lut === 'golden' ? 'sepia(0.22) saturate(1.25)' :
-               lut === 'moody' ? 'contrast(1.18) brightness(0.9)' : 'none';
-
-  // Background
-  const grad = ctx.createLinearGradient(0, 0, 0, 960);
-  grad.addColorStop(0, sc.bg[0]); grad.addColorStop(1, sc.bg[1]);
-  ctx.fillStyle = grad; ctx.fillRect(0, 0, 540, 960);
-
-  const m = mediaStore[sIdx];
-  if (m && m.bg) {
-    ctx.save();
-    ctx.translate(270, 480); ctx.scale(zoom, zoom); ctx.translate(-270, -480);
-    ctx.drawImage(m.bg, 0, 0, 540, 960);
-    ctx.restore();
-  }
-  if (m && m.char) {
-    const cZoom = is3D ? 1 + (localT * 0.025) : 1;
-    ctx.save();
-    ctx.translate(270, 520); ctx.scale(cZoom, cZoom); ctx.translate(-270, -520);
-    drawChroma(m.char, 40, 120, 460, 760);
-    ctx.restore();
-  }
-
-  // Particles
-  if (sc.particles && sc.particles !== 'none') {
-    particles.forEach(p => {
-      if (playing) { p.x = (p.x + p.vx + 540) % 540; p.y = (p.y + p.vy) % 960; }
-      ctx.fillStyle = sc.particles === 'sakura' ? 'rgba(255,130,175,0.75)' :
-                      sc.particles === 'embers' ? 'rgba(255,140,40,0.8)' : 'rgba(255,255,255,0.35)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r, p.r*0.65, p.a, 0, Math.PI*2); ctx.fill();
-    });
-  }
-
-  // Typography
-  ctx.filter = 'none';
-  if (sc.text) {
-    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-    ctx.font = '800 38px system-ui'; ctx.fillText(sc.text, 270, 470);
-  }
-  if (sc.sub) {
-    ctx.fillStyle = 'rgba(255,255,255,0.82)'; ctx.textAlign = 'center';
-    ctx.font = '500 20px system-ui'; ctx.fillText(sc.sub, 270, 515);
-  }
-
-  // White Flash Transition
-  if (sc.flash && localT < 0.35 && sIdx > 0) {
-    ctx.fillStyle = `rgba(255,240,248,${1 - localT/0.35})`;
-    ctx.fillRect(0, 0, 540, 960);
-  }
-
-  // Watermark
-  const wm = document.getElementById('wmText').value;
-  if (wm) {
-    ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.font = '700 15px system-ui';
-    ctx.textAlign = 'right'; ctx.fillText(wm, 516, 934);
-  }
-  ctx.restore();
-}
-
-function loop(ts) {
-  if (playing) {
-    const dt = lastTs ? (ts - lastTs) / 1000 : 0;
-    currentTime += dt;
-    if (currentTime >= project.duration) { currentTime = 0; if (audioEl) { audioEl.currentTime = +document.getElementById('audioOffset').value || 0; } }
-    document.getElementById('seek').value = currentTime;
-  }
-  lastTs = ts;
-  document.getElementById('timeLbl').textContent = `${currentTime.toFixed(1)}s / ${project.duration.toFixed(1)}s`;
-  render(currentTime);
-  requestAnimationFrame(loop);
-}
-
-// Controls
-document.getElementById('playBtn').onclick = () => {
-  playing = !playing;
-  document.getElementById('playBtn').textContent = playing ? '⏸ Pause' : '▶ Play';
-  if (audioEl) {
-    if (playing) { audioEl.currentTime = (+document.getElementById('audioOffset').value || 0) + currentTime; audioEl.play(); }
-    else audioEl.pause();
-  }
-  Object.values(mediaStore).forEach(m => {
-    ['bg','char'].forEach(k => { if (m[k] && m[k].tagName === 'VIDEO') playing ? m[k].play() : m[k].pause(); });
-  });
-};
-document.getElementById('seek').oninput = e => { currentTime = +e.target.value; render(currentTime); };
-document.getElementById('modeBtn').onclick = () => {
-  project.mode = project.mode === '2d_flat' ? '3d_parallax' : '2d_flat';
-  syncUI();
-};
-document.getElementById('presetSelect').onchange = e => {
-  project = structuredClone(PRESETS[e.target.value]); currentTime = 0; syncUI();
-};
-document.getElementById('applyJsonBtn').onclick = () => {
-  try {
-    const parsed = JSON.parse(document.getElementById('jsonBox').value);
-    if (!parsed.scenes || !parsed.scenes.length) throw new Error("Scenes missing");
-    project = parsed; currentTime = 0; syncUI(); playing = true;
-    document.getElementById('playBtn').textContent = '⏸ Pause';
-  } catch (err) { alert('JSON Error: ' + err.message); }
-};
-document.getElementById('copyJsonBtn').onclick = () => navigator.clipboard.writeText(document.getElementById('jsonBox').value);
-document.getElementById('copyPromptBtn').onclick = () => {
-  navigator.clipboard.writeText(`Generate a valid CodeReel Studio JSON for a 20s Reel with fields: title, duration, mode ("2d_flat" or "3d_parallax"), watermark, and scenes array [{id, start, end, bg:[hex1,hex2], text, sub, particles:"sakura"|"bokeh"|"embers"|"none", flash:true|false}]. Output JSON only.`);
-  alert('AI Prompt copied! Kisi bhi AI mein paste karein.');
-};
-document.getElementById('copyTagsBtn').onclick = () => {
-  navigator.clipboard.writeText('#reels #animeedit #codereel #viralreels #shorts #trending');
-  alert('Viral Hashtags copied!');
-};
-
-function handleMedia(file, slot) {
-  if (!file) return;
-  const idx = +document.getElementById('mediaSceneIdx').value;
-  if (!mediaStore[idx]) mediaStore[idx] = {};
-  const url = URL.createObjectURL(file);
-  if (file.type.startsWith('video/')) {
-    const v = document.createElement('video');
-    v.src = url; v.loop = true; v.muted = true; v.playsInline = true; v.play();
-    mediaStore[idx][slot] = v;
-  } else {
-    const img = new Image(); img.src = url;
-    mediaStore[idx][slot] = img;
-  }
-}
-document.getElementById('bgFile').onchange = e => handleMedia(e.target.files[0], 'bg');
-document.getElementById('charFile').onchange = e => handleMedia(e.target.files[0], 'char');
-document.getElementById('audioFile').onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
-  audioEl = new Audio(URL.createObjectURL(f)); updateViralScore();
-};
-
-// Direct Video Export
-document.getElementById('exportBtn').onclick = () => {
-  const stream = cv.captureStream(30);
-  const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
-  const chunks = [];
-  rec.ondataavailable = e => chunks.push(e.data);
-  rec.onstop = () => {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
-    a.download = 'CodeReel_Export.webm'; a.click();
-    document.getElementById('exportBtn').textContent = 'Export';
-  };
-  currentTime = 0; playing = true; rec.start();
-  document.getElementById('exportBtn').textContent = 'Recording...';
-  setTimeout(() => { rec.stop(); playing = false; document.getElementById('playBtn').textContent = '▶ Play'; }, project.duration * 1000);
-};
-
-// Tabs
-document.querySelectorAll('.tab').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.tab, .section').forEach(el => el.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.t).classList.add('active');
-  };
-});
-
-syncUI();
-requestAnimationFrame(loop);
-</script>
-</body>
-</html>
+  let score = 74;
+  if (project.duration >= 12 && projec
