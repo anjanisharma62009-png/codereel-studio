@@ -1,365 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>CodeReel Studio V4 Pro</title>
-<style>
-  :root {
-    --bg: #0a0a0e; --surface: #14141b; --surface2: #1e1e28; --border: rgba(255,255,255,0.09);
-    --cyan: #00e5c3; --emerald: #00e68a; --pink: #ff3e8a; --text: #f8fafc; --muted: #8e92a4;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); height: 100vh; height: 100dvh; overflow: hidden; user-select: none; }
-
-  /* BULLETPROOF SPLASH */
-  #splash {
-    position: fixed; inset: 0; z-index: 9999; background: #07090f;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: opacity 0.4s ease;
-  }
-  #splash.hide { opacity: 0; pointer-events: none; }
-  .s-logo { width: 90px; height: 90px; }
-  .s-txt { margin-top: 14px; font-size: 22px; font-weight: 900; background: linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .s-sub { margin-top: 6px; font-size: 11px; color: var(--muted); letter-spacing: 1.5px; }
-
-  .screen { position: fixed; inset: 0; display: none; flex-direction: column; }
-  .screen.active { display: flex; }
-
-  /* HOME SCREEN */
-  #homeScreen { background: #f3f5f9; color: #111827; }
-  .home-hero {
-    background: linear-gradient(135deg, #0d1b3e 0%, #154c9e 55%, #00b8d4 100%);
-    padding: 18px 16px 48px; color: #fff;
-  }
-  .home-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .home-brand { font-weight: 900; font-size: 18px; }
-  .home-brand span { color: var(--cyan); }
-  .hero-title { font-size: 24px; font-weight: 900; }
-
-  .home-body { flex: 1; overflow-y: auto; padding: 0 14px 84px; margin-top: -32px; }
-  .hero-cards { display: flex; gap: 10px; margin-bottom: 14px; }
-  .h-card {
-    flex: 1; background: #fff; border-radius: 16px; padding: 18px 12px; text-align: center;
-    box-shadow: 0 6px 20px rgba(15,23,42,0.08); cursor: pointer;
-  }
-  .h-card:active { transform: scale(0.96); }
-  .h-icon {
-    width: 36px; height: 36px; border-radius: 10px; margin: 0 auto 8px;
-    display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900;
-  }
-  .h-card h3 { font-size: 14px; font-weight: 800; color: #0f172a; }
-  .h-card p { font-size: 11px; color: #64748b; margin-top: 2px; }
-
-  .sec-head { font-size: 13px; font-weight: 800; color: #334155; margin: 12px 2px 8px; display: flex; justify-content: space-between; }
-  .preset-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
-  .p-thumb {
-    min-width: 106px; height: 112px; border-radius: 14px; padding: 10px; color: #fff;
-    display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer;
-    box-shadow: 0 5px 14px rgba(0,0,0,0.14);
-  }
-  .p-thumb b { font-size: 12px; line-height: 1.2; }
-  .p-thumb span { font-size: 10px; opacity: 0.85; }
-
-  .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-  .t-item {
-    background: #fff; border-radius: 14px; padding: 13px 6px; text-align: center;
-    box-shadow: 0 3px 10px rgba(15,23,42,0.05); cursor: pointer;
-  }
-  .t-item .ic { font-size: 19px; margin-bottom: 5px; }
-  .t-item span { font-size: 11px; font-weight: 700; color: #334155; display: block; }
-
-  .home-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: #fff;
-    border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-around; z-index: 10;
-  }
-  .nav-btn { display: flex; flex-direction: column; align-items: center; font-size: 10px; font-weight: 700; color: #64748b; gap: 2px; cursor: pointer; }
-  .nav-btn.active { color: #0f172a; }
-  .fab-plus {
-    width: 54px; height: 54px; border-radius: 50%; background: var(--emerald); color: #052e1c;
-    font-size: 28px; display: flex; align-items: center; justify-content: center;
-    margin-top: -26px; box-shadow: 0 6px 18px rgba(0,230,138,0.45); cursor: pointer; border: 4px solid #fff;
-  }
-
-  /* NEW PROJECT SHEET */
-  #sheetBackdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 50;
-    display: none; align-items: flex-end; justify-content: center;
-  }
-  #sheetBackdrop.open { display: flex; }
-  .sheet {
-    width: 100%; max-width: 480px; background: #f8fafc; color: #0f172a;
-    border-radius: 22px 22px 0 0; padding: 18px 16px 22px;
-  }
-  .sheet-input {
-    width: 100%; border: none; border-bottom: 1.5px solid #cbd5e1; background: transparent;
-    padding: 8px 2px; font-size: 16px; font-weight: 700; color: #0f172a; outline: none; margin-bottom: 16px;
-  }
-  .ratio-row { display: flex; gap: 8px; margin-bottom: 16px; }
-  .r-box {
-    flex: 1; height: 48px; border: 1.5px dashed #94a3b8; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
-    color: #334155; cursor: pointer; background: #fff;
-  }
-  .r-box.active { background: var(--emerald); border: 2px solid #059669; color: #052e1c; }
-  .sheet-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .sheet-row label { font-size: 13px; font-weight: 700; color: #334155; }
-  .sheet-select { background: #fff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 10px; font-size: 13px; font-weight: 700; min-width: 145px; }
-  .sheet-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-  .btn-create { background: #1e243b; color: var(--emerald); border: none; padding: 11px 20px; border-radius: 11px; font-weight: 800; font-size: 13px; cursor: pointer; }
-
-  /* PRO DARK EDITOR */
-  #editorScreen { background: var(--bg); color: var(--text); }
-  .ed-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--bg); }
-  .ed-close { font-size: 20px; background: none; border: none; color: #fff; cursor: pointer; padding: 4px 8px; }
-  .ed-right { display: flex; gap: 7px; align-items: center; }
-  .pill-dark { background: var(--surface2); color: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
-  .btn-export { background: var(--cyan); color: #041c18; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-
-  .ed-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 10px; min-height: 0; }
-  canvas { max-height: 100%; max-width: 100%; background: #000; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.8); }
-
-  .ed-transport { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-bottom: 1px solid var(--border); }
-  .ed-transport input[type=range] { flex: 1; accent-color: var(--cyan); }
-  .t-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 74px; }
-  .play-icon { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 0 6px; }
-
-  /* MULTI-TRACK TIMELINE */
-  .ed-timeline { height: 150px; background: #0e0e13; position: relative; padding: 8px 12px; overflow-y: auto; }
-  .track-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; overflow-x: auto; padding-bottom: 4px; }
-  .sc-clip {
-    min-width: 82px; height: 48px; border-radius: 8px; padding: 5px 7px; font-size: 10px; font-weight: 800;
-    color: #fff; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-    border: 2px solid transparent; flex-shrink: 0;
-  }
-  .sc-clip.active { border-color: var(--cyan); }
-  .sc-add {
-    min-width: 38px; height: 38px; border-radius: 8px; background: #fff; color: #000;
-    font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
-  }
-  .quick-bar { display: flex; gap: 6px; margin-bottom: 6px; }
-  .q-btn { flex: 1; background: var(--surface2); color: #e2e8f0; border: 1px solid var(--border); border-radius: 7px; padding: 6px 4px; font-size: 10px; font-weight: 700; cursor: pointer; }
-  .sub-track {
-    background: var(--surface2); border-radius: 7px; padding: 7px 10px; font-size: 11px;
-    font-weight: 700; color: var(--muted); margin-bottom: 5px; cursor: pointer; border: 1px solid var(--border);
-  }
-
-  /* BOTTOM TOOLBAR */
-  .ed-toolbar { display: flex; justify-content: space-around; align-items: center; height: 58px; background: #09090c; border-top: 1px solid var(--border); overflow-x: auto; }
-  .tb-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none; color: #cbd5e1; font-size: 10px; font-weight: 600; cursor: pointer; min-width: 50px; }
-  .tb-btn .ic { font-size: 16px; }
-  .tb-btn.active { color: var(--cyan); }
-
-  /* DRAWERS */
-  .drawer {
-    position: fixed; left: 0; right: 0; bottom: 58px; background: var(--surface);
-    border-top: 1px solid var(--border); border-radius: 16px 16px 0 0;
-    padding: 12px 14px; z-index: 30; display: none; flex-direction: column; gap: 9px;
-    max-height: 45dvh; overflow-y: auto; box-shadow: 0 -10px 30px rgba(0,0,0,0.75);
-  }
-  .drawer.open { display: flex; }
-  .d-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
-  .d-close { background: var(--surface2); border: none; color: #fff; border-radius: 7px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
-  .d-row { display: flex; gap: 8px; align-items: center; }
-  .d-row > * { flex: 1; }
-  .d-lbl { font-size: 10px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 3px; }
-  .d-input, .d-select, .d-area {
-    width: 100%; background: var(--bg); color: #fff; border: 1px solid var(--border);
-    border-radius: 9px; padding: 8px; font-size: 12px; outline: none;
-  }
-  .d-area { min-height: 85px; font-family: monospace; font-size: 11px; }
-  .d-btn { background: var(--surface2); color: #fff; border: 1px solid var(--border); padding: 9px; border-radius: 9px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
-  .d-btn.primary { background: var(--cyan); color: #041c18; border: none; }
-  .d-btn.danger { background: rgba(255,62,138,0.2); color: var(--pink); border-color: rgba(255,62,138,0.4); }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CodeReel Studio Pro</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- SPLASH (AUTO-HIDES + TAP TO SKIP) -->
-<div id="splash" onclick="this.style.display='none'">
-  <svg class="s-logo" viewBox="0 0 120 120" fill="none">
-    <defs><linearGradient id="g1" x1="15" y1="60" x2="105" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3e8a"/><stop offset="1" stop-color="#00e5c3"/></linearGradient></defs>
-    <rect x="16" y="56" width="88" height="8" rx="4" fill="url(#g1)"/>
-    <path d="M44 50 L62 24 C70 13 88 18 85 32 L78 50" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
-    <path d="M76 70 L58 96 C50 107 32 102 35 88 L42 70" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
-  </svg>
-  <div class="s-txt">CodeReel Studio</div>
-  <div class="s-sub">V4 PRO EDITION</div>
-</div>
-<script>
-  setTimeout(function() {
-    var sp = document.getElementById('splash');
-    if (sp) { sp.classList.add('hide'); setTimeout(function(){ sp.style.display = 'none'; }, 400); }
-  }, 1100);
-</script>
-
-<!-- 1. HOME SCREEN -->
-<div id="homeScreen" class="screen active">
-  <div class="home-hero">
-    <div class="home-top">
-      <div class="home-brand">Code<span>Reel</span> Studio</div>
-      <div style="font-size:11px; background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:20px; font-weight:800;">V4 PRO</div>
-    </div>
-    <div style="font-size:12px; opacity:0.85;">CapCut × Alight Motion Workflow</div>
-    <div class="hero-title">Get started ›</div>
+  <!-- 0. BULLETPROOF SPLASH SCREEN -->
+  <div id="splash" onclick="this.style.display='none'">
+    <svg class="s-logo" viewBox="0 0 120 120" fill="none">
+      <defs>
+        <linearGradient id="g1" x1="15" y1="60" x2="105" y2="60" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ff3e8a"/><stop offset="1" stop-color="#00e5c3"/>
+        </linearGradient>
+      </defs>
+      <rect x="16" y="56" width="88" height="8" rx="4" fill="url(#g1)"/>
+      <path d="M44 50 L62 24 C70 13 88 18 85 32 L78 50" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M76 70 L58 96 C50 107 32 102 35 88 L42 70" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <div class="s-txt">CodeReel Studio</div>
+    <div class="s-sub">PRO ARCHITECTURE • V5.0</div>
+    <div class="s-bar"><div class="s-fill"></div></div>
   </div>
+  <script>
+    setTimeout(function() {
+      var sp = document.getElementById('splash');
+      if (sp) { sp.classList.add('hide'); setTimeout(function(){ sp.style.display = 'none'; }, 450); }
+    }, 1200);
+  </script>
 
-  <div class="home-body">
-    <div class="hero-cards">
-      <div class="h-card" onclick="openProjectSheet()">
-        <div class="h-icon" style="background:#0f172a; color:#fff;">+</div>
-        <h3>New Project</h3>
-        <p>Trim, Speed, FX & Export</p>
+  <!-- 1. HOME DASHBOARD (CAPCUT × ALIGHT MOTION STYLE) -->
+  <div id="homeScreen" class="screen active">
+    <div class="home-hero">
+      <div class="home-top">
+        <div class="home-brand">Code<span>Reel</span> Studio</div>
+        <div class="pro-badge">V5 PRO</div>
       </div>
-      <div class="h-card" onclick="openEditorWithDrawer('code')">
-        <div class="h-icon" style="background:#e0f2fe; color:#0284c7;">{ }</div>
-        <h3>Paste AI Code</h3>
-        <p>JSON Auto-Render</p>
+      <div class="hero-sub">AI Code to Viral Video Engine</div>
+      <div class="hero-title">Get started ›</div>
+    </div>
+
+    <div class="home-body">
+      <div class="hero-cards">
+        <div class="h-card" onclick="openProjectSheet()">
+          <div class="h-icon dark-ic">+</div>
+          <h3>New Project</h3>
+          <p>Trim, Slow-Mo & FX</p>
+        </div>
+        <div class="h-card" onclick="openEditorWithDrawer('code')">
+          <div class="h-icon blue-ic">{ }</div>
+          <h3>Paste AI Code</h3>
+          <p>Instant JSON Render</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span>Viral Presets (10 Ready)</span>
+        <span class="link-txt" onclick="openEditorWithDrawer('code')">All JSON ›</span>
+      </div>
+      <div class="preset-strip" id="homePresets"></div>
+
+      <div class="sec-head"><span>Pro Studio Tools</span></div>
+      <div class="tool-grid">
+        <div class="t-item" onclick="openEditorWithDrawer('edit')"><div class="ic">✂️</div><span>Trim & Cut</span></div>
+        <div class="t-item" onclick="openEditorWithDrawer('speed')"><div class="ic">⏱️</div><span>Slow-Mo</span></div>
+        <div class="t-item" onclick="openEditorWithDrawer('anim')"><div class="ic">🎞️</div><span>Transitions</span></div>
+        <div class="t-item" onclick="openEditorWithDrawer('media')"><div class="ic">🖼️</div><span>Chroma Key</span></div>
+        <div class="t-item" onclick="openEditorWithDrawer('audio')"><div class="ic">🎵</div><span>Add Music</span></div>
+        <div class="t-item" onclick="openEditorWithDrawer('fx')"><div class="ic">✨</div><span>LUT & FX</span></div>
+        <div class="t-item" onclick="openEditorWithDrawer('viral')"><div class="ic">🔥</div><span>Viral Score</span></div>
+        <div class="t-item" onclick="copyAIPrompt()"><div class="ic">🤖</div><span>AI Prompt</span></div>
+        <div class="t-item" onclick="openEditor()"><div class="ic">🎬</div><span>Open Editor</span></div>
       </div>
     </div>
 
-    <div class="sec-head"><span>Viral Presets</span><span style="color:#0284c7;">Tap to edit</span></div>
-    <div class="preset-strip" id="homePresets"></div>
-
-    <div class="sec-head"><span>Pro Tools</span></div>
-    <div class="tool-grid">
-      <div class="t-item" onclick="openEditorWithDrawer('edit')"><div class="ic">✂️</div><span>Trim & Cut</span></div>
-      <div class="t-item" onclick="openEditorWithDrawer('speed')"><div class="ic">⏱️</div><span>Slow-Mo</span></div>
-      <div class="t-item" onclick="openEditorWithDrawer('anim')"><div class="ic">🎞️</div><span>Transitions</span></div>
-      <div class="t-item" onclick="openEditorWithDrawer('media')"><div class="ic">🖼️</div><span>Chroma Key</span></div>
-      <div class="t-item" onclick="openEditorWithDrawer('audio')"><div class="ic">🎵</div><span>Add Music</span></div>
-      <div class="t-item" onclick="openEditorWithDrawer('fx')"><div class="ic">✨</div><span>Effects</span></div>
+    <div class="home-nav">
+      <div class="nav-btn active"><span class="nav-ic">🏠</span>Home</div>
+      <div class="nav-btn" onclick="openEditorWithDrawer('code')"><span class="nav-ic">📋</span>Templates</div>
+      <div class="fab-plus" onclick="openProjectSheet()">+</div>
+      <div class="nav-btn" onclick="openEditor()"><span class="nav-ic">🎬</span>Studio</div>
+      <div class="nav-btn" onclick="openEditorWithDrawer('viral')"><span class="nav-ic">🔥</span>Viral Lab</div>
     </div>
   </div>
 
-  <div class="home-nav">
-    <div class="nav-btn active"><span style="font-size:17px;">🏠</span>Home</div>
-    <div class="nav-btn" onclick="openEditorWithDrawer('code')"><span style="font-size:17px;">📋</span>Templates</div>
-    <div class="fab-plus" onclick="openProjectSheet()">+</div>
-    <div class="nav-btn" onclick="openEditor()"><span style="font-size:17px;">🎬</span>Studio</div>
-    <div class="nav-btn" onclick="copyAIPrompt()"><span style="font-size:17px;">🤖</span>AI Prompt</div>
-  </div>
-</div>
-
-<!-- 2. NEW PROJECT SHEET -->
-<div id="sheetBackdrop" onclick="if(event.target===this) closeProjectSheet()">
-  <div class="sheet">
-    <input type="text" id="newProjName" class="sheet-input" value="New Reel Project" />
-    <div class="ratio-row" id="ratioBoxes">
-      <div class="r-box" data-r="16:9">16:9</div>
-      <div class="r-box active" data-r="9:16">9:16</div>
-      <div class="r-box" data-r="4:5">4:5</div>
-      <div class="r-box" data-r="1:1">1:1</div>
-    </div>
-    <div class="sheet-row">
-      <label>Resolution</label>
-      <select class="sheet-select" id="newRes"><option value="1">1080p (FHD)</option><option value="0.75">720p (HD)</option></select>
-    </div>
-    <div class="sheet-row">
-      <label>Default Animation</label>
-      <select class="sheet-select" id="newAnim">
-        <option value="none">Pure 2D Flat</option>
-        <option value="parallax">3D Parallax</option>
-        <option value="zoom_in">Slow Zoom In</option>
-      </select>
-    </div>
-    <div class="sheet-actions">
-      <button style="background:none;border:none;font-size:20px;color:#64748b;cursor:pointer;" onclick="closeProjectSheet()">✕</button>
-      <button class="btn-create" onclick="createNewProject()">CREATE PROJECT</button>
-    </div>
-  </div>
-</div>
-
-<!-- 3. PRO DARK EDITOR -->
-<div id="editorScreen" class="screen">
-  <div class="ed-top">
-    <button class="ed-close" onclick="goHome()">✕</button>
-    <div class="ed-right">
-      <button class="pill-dark" id="ratioPill" onclick="cycleRatio()">9:16</button>
-      <button class="btn-export" id="exportBtn" onclick="exportVideo()">Export</button>
-    </div>
-  </div>
-
-  <div class="ed-stage">
-    <canvas id="cv" width="540" height="960"></canvas>
-  </div>
-
-  <div class="ed-transport">
-    <button class="play-icon" id="playBtn" onclick="togglePlay()">▶</button>
-    <input type="range" id="seekBar" min="0" max="15" step="0.05" value="0" oninput="seekTo(this.value)" />
-    <span class="t-time" id="timeLbl">00:00 / 00:15</span>
-  </div>
-
-  <div class="ed-timeline">
-    <div class="quick-bar">
-      <button class="q-btn" onclick="splitScene()">✂️ Split / Cut</button>
-      <button class="q-btn" onclick="openDrawer('speed')">⏱️ Speed (<span id="spdTag">1.0x</span>)</button>
-      <button class="q-btn" onclick="openDrawer('anim')">🎞️ Trans / Anim</button>
-      <button class="q-btn" onclick="deleteScene()" style="color:var(--pink);">🗑️ Del</button>
-    </div>
-    <div class="track-row" id="sceneTrack"></div>
-    <div class="sub-track" onclick="openDrawer('audio')" id="audioTrackLbl">🎵 + Add Music (MP3 / MP4 Audio)</div>
-  </div>
-
-  <div class="ed-toolbar">
-    <button class="tb-btn" data-d="edit" onclick="openDrawer('edit')"><span class="ic">✂️</span>Trim</button>
-    <button class="tb-btn" data-d="speed" onclick="openDrawer('speed')"><span class="ic">⏱️</span>Speed</button>
-    <button class="tb-btn" data-d="anim" onclick="openDrawer('anim')"><span class="ic">🎞️</span>Anim</button>
-    <button class="tb-btn" data-d="media" onclick="openDrawer('media')"><span class="ic">🖼️</span>Media</button>
-    <button class="tb-btn" data-d="audio" onclick="openDrawer('audio')"><span class="ic">🎵</span>Audio</button>
-    <button class="tb-btn" data-d="fx" onclick="openDrawer('fx')"><span class="ic">✨</span>Effects</button>
-    <button class="tb-btn" data-d="code" onclick="openDrawer('code')"><span class="ic">{ }</span>Code</button>
-  </div>
-
-  <!-- DRAWER: TRIM & TEXT -->
-  <div class="drawer" id="drawer-edit">
-    <div class="d-head"><span id="editTitle">Trim & Text (S1)</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
-    <div>
-      <span class="d-lbl">Scene Duration (Trim): <b id="durVal">5.0s</b></span>
-      <input type="range" id="trimDur" min="1" max="20" step="0.5" value="5" oninput="updateSceneDur(this.value)" />
-    </div>
-    <div class="d-row">
-      <input type="text" class="d-input" id="scText" placeholder="Heading Text" />
-      <input type="text" class="d-input" id="scSub" placeholder="Subtitle / Lyrics" />
-    </div>
-    <div class="d-row">
-      <button class="d-btn" onclick="splitScene()">✂️ Split at Playhead</button>
-      <button class="d-btn danger" onclick="deleteScene()">🗑️ Delete Scene</button>
-    </div>
-  </div>
-
-  <!-- DRAWER: SLOW-MO / SPEED -->
-  <div class="drawer" id="drawer-speed">
-    <div class="d-head"><span>Slow Motion & Speed Control</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
-    <div>
-      <span class="d-lbl">Clip / Scene Speed: <b id="speedVal">1.0x</b> (0.25x = Ultra Slow-Mo)</span>
-      <input type="range" id="speedSlider" min="0.25" max="3.0" step="0.25" value="1.0" oninput="updateSpeed(this.value)" />
-    </div>
-    <div class="d-row">
-      <button class="d-btn" onclick="updateSpeed(0.25)">0.25x</button>
-      <button class="d-btn" onclick="updateSpeed(0.5)">0.5x Slow</button>
-      <button class="d-btn primary" onclick="updateSpeed(1.0)">1.0x Normal</button>
-      <button class="d-btn" onclick="updateSpeed(2.0)">2.0x Fast</button>
-    </div>
-  </div>
-
-  <!-- DRAWER: ANIMATION & TRANSITION -->
-  <div class="drawer" id="drawer-anim">
-    <div class="d-head"><span>Animation & Transition</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
-    <div class="d-row">
-      <div>
-        <span class="d-lbl">Scene Animation</span>
-        <select class="d-select" id="scAnim" onchange="updateAnimTrans()">
-          <option value="none">None (Pure 2D)</option>
-          <option value="parallax">3D Parallax</option>
-          <option value="zoom_in">Slow Zoom In</option>
-          <option value="zoom_out">Zoom Out</option>
-          <option value="pan_left">Pan Left</option>
+  <!-- 2. ALIGHT MOTION NEW PROJECT BOTTOM SHEET -->
+  <div id="sheetBackdrop" onclick="if(event.target===this) closeProjectSheet()">
+    <div class="sheet">
+      <div class="sheet-tabs">
+        <div class="sheet-tab active">PROJECT</div>
+        <div class="sheet-tab" onclick="closeProjectSheet(); openEditorWithDrawer('code');">AI JSON</div>
+      </div>
+      <input type="text" id="newProjName" class="sheet-input" value="New Viral Reel" />
+      <div class="ratio-row" id="ratioBoxes">
+        <div class="r-box" data-r="16:9">16:9</div>
+        <div class="r-box active" data-r="9:16">9:16</div>
+        <div class="r-box" data-r="4:5">4:5</div>
+        <div class="r-box" data-r="1:1">1:1</div>
+      </div>
+      <div class="sheet-row">
+        <label>Resolution</label>
+        <select class="sheet-select" id="newRes">
+          <option value="1">1080p (FHD)</option>
+          <option value="0.75">720p (HD)</option>
         </select>
       </div>
+      <div class="sheet-row">
+        <label>Frame Rate</label>
+        <select class="sheet-select" id="newFps">
+          <option value="60">60 fps</option>
+          <option value="30">30 fps</option>
+        </select>
+      </div>
+      <div class="sheet-row">
+        <label>Camera Style</label>
+        <select class="sheet-select" id="newAnim">
+          <option value="none">Pure 2D Flat</option>
+          <option value="parallax">3D Parallax</option>
+          <option value="zoom_in">Slow Zoom In</option>
+        </select>
+      </div>
+      <div class="sheet-actions">
+        <button class="sheet-cancel" onclick="closeProjectSheet()">✕</button>
+        <button class="btn-create" onclick="createNewProject()">CREATE PROJECT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. CAPCUT PRO DARK EDITOR -->
+  <div id="editorScreen" class="screen">
+    <div class="ed-top">
+      <button class="ed-close" onclick="goHome()">✕</button>
+      <div class="ed-right">
+        <button class="pill-dark" id="ratioPill" onclick="cycleRatio()">9:16</button>
+        <button class="pill-dark" id="fpsPill">60fps</button>
+        <button class="btn-export" id="exportBtn" onclick="exportVideo()">Export</button>
+      </div>
+    </div>
+
+    <div class="ed-stage">
+      <canvas id="cv" width="540" height="960"></canvas>
+    </div>
+
+    <div class="ed-transport">
+      <button class="play-icon" id="playBtn" onclick="togglePlay()">▶</button>
+      <input type="range" id="seekBar" min="0" max="15" step="0.05" value="0" oninput="seekTo(this.value)" />
+      <span class="t-time" id="timeLbl">00:00 / 00:15</span>
+    </div>
+
+    <div class="ed-timeline">
+      <div class="quick-bar">
+        <button class="q-btn" onclick="splitScene()">✂️ Split</button>
+        <button class="q-btn" onclick="openDrawer('speed')">⏱️ <span id="spdTag">1.0x</span></button>
+        <button class="q-btn" onclick="openDrawer('anim')">🎞️ Trans</button>
+        <button class="q-btn" onclick="duplicateScene()">📄 Copy</button>
+        <button class="q-btn danger-txt" onclick="deleteScene()">🗑️ Del</button>
+      </div>
+      <div class="track-row" id="sceneTrack"></div>
+      <div class="sub-track" onclick="openDrawer('audio')" id="audioTrackLbl">🎵 + Add Music (MP3 / MP4 Audio)</div>
+      <div class="sub-track" onclick="openDrawer('edit')" id="textTrackLbl">T  + Edit Scene Text & Lyrics</div>
+    </div>
+
+    <div class="ed-toolbar">
+      <button class="tb-btn" data-d="edit" onclick="openDrawer('edit')"><span class="ic">✂️</span>Trim</button>
+      <button class="tb-btn" data-d="speed" onclick="openDrawer('speed')"><span class="ic">⏱️</span>Speed</button>
+      <button class="tb-btn" data-d="anim" onclick="openDrawer('anim')"><span class="ic">🎞️</span>Anim</button>
+      <button class="tb-btn" data-d="media" onclick="openDrawer('media')"><span class="ic">🖼️</span>Media</button>
+      <button class="tb-btn" data-d="audio" onclick="openDrawer('audio')"><span class="ic">🎵</span>Audio</button>
+      <button class="tb-btn" data-d="fx" onclick="openDrawer('fx')"><span class="ic">✨</span>Effects</button>
+      <button class="tb-btn" data-d="code" onclick="openDrawer('code')"><span class="ic">{ }</span>Code</button>
+      <button class="tb-btn" data-d="viral" onclick="openDrawer('viral')"><span class="ic">🔥</span>Viral</button>
+    </div>
+
+    <!-- SLIDE-UP DRAWERS -->
+    <div class="drawer" id="drawer-edit">
+      <div class="d-head"><span id="editTitle">Trim & Text (S1)</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
       <div>
-        <span class="d-lbl">In-Transition</span>
-        <select class="d-select" id="scTrans" onchange="updateAnimTrans()">
-          <option value="none">None (Hard Cut)</option>
-          <option value="flash">White Flash</option>
-          <option value="fade">
+        <span class="d-lbl">Scene Duration (Trim): <b id="durVal">5.0s</b></span>
+        <input type="range" id="trimDur" min="1" max="20" step="0.5" value="5" oninput="updateSceneDur(this.value)" />
+      </div>
+      <div class="d-row">
+        <input type="text" class="d-input" id="scText" placeholder="Main Heading Text" />
+        <input type="text" class="d-input" id="scSub" placeholder="Subtitle / Lyrics" />
+      </div>
+      <div class="d-row">
+        <select class="d-select" id="textPos" onchange="updateTextStyle()">
+          <option value="center">Text: Center</option>
+          <option value="top">Text: Top</option>
+          <option value="bottom">Text: Bottom</option>
+        </select>
+        <input type="color" id="textColor" value="#ffffff" onchange="updateTextStyle()" style="height:36px; border:none; background:none;" />
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-speed">
+      <div class="d-head"><span>Slow Motion & Speed</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div>
+        <span class="d-lbl">Playback Speed: <b id="speedVal">1.0x</b></span>
+        <input type="range" id="speedSlider" min="0.25" max="3.0" step="0.25" value="1.0" oninput="updateSpeed(this.value)" />
+      </div>
+      <div class="d-row">
+        <button class="d-btn" onclick="updateSpeed(0.25)">0.25x</button>
+        <button class="d-btn" onclick="updateSpeed(0.5)">0.5x Slow</button>
+        <button class="d-btn primary" onclick="updateSpeed(1.0)">1.0x</button>
+        <button class="d-btn" onclick="updateSpeed(2.0)">2.0x Fast</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-anim">
+      <div class="d-head"><span>Animations & Transitions</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-row">
+        <div>
+          <span class="d-lbl">Camera Animation</span>
+          <select class="d-select" id="scAnim" onchange="updateAnimTrans()">
+            <option value="none">None (Pure 2D)</option>
+            <option value="parallax">3D Parallax</option>
+            <option value="zoom_in">Slow Zoom In</option>
+            <option value="zoom_out">Zoom Out</option>
+            <option value="pan_left">Pan Left</option>
+            <option value="pan_right">Pan Right</option>
+          </select>
+        </div>
+        <div>
+          <span class="d-lbl">In-Transition</span>
+          <select class="d-select" id="scTrans" onchange="updateAnimTrans()">
+            <option value="none">Hard Cut</option>
+            <option value="flash">White Flash</option>
+            <option value="fade">Fade Black</option>
+            <option value="zoom_pop">Zoom Pop</option>
+            <option value="shake">Beat Shake</option>
+            <option value="slide_up">Slide Up</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-media">
+      <div class="d-head"><span id="mediaTitle">Media (S1)</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-row">
+        <label class="d-btn primary">🖼️ Upload BG / Video<input type="file" id="bgFile" accept="image/*,video/*" hidden /></label>
+        <label class="d-btn">🧍 Upload Character<input type="file" id="charFile" accept="image/*,video/*" hidden /></label>
+      </div>
+      <div class="d-row">
+        <div><span class="d-lbl">Char Scale</span><input type="range" id="charScale" min="50" max="160" value="100" /></div>
+        <div><span class="d-lbl">Char Y-Pos</span><input type="range" id="charY" min="-150" max="150" value="0" /></div>
+      </div>
+      <div class="d-row">
+        <select class="d-select" id="chromaMode">
+          <option value="none">Chroma Key: OFF</option>
+          <option value="green">Green Screen</option>
+          <option value="white">White BG</option>
+        </select>
+        <input type="range" id="chromaSens" min="20" max="120" value="65" />
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-audio">
+      <div class="d-head"><span>Music & Audio Studio</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-row">
+        <label class="d-btn primary">🎵 Upload MP3 / Video<input type="file" id="audioFile" accept="audio/*,video/*" hidden /></label>
+        <button class="d-btn" id="synthBtn" onclick="toggleSynth()">Synth Beat: OFF</button>
+      </div>
+      <div class="d-row">
+        <div><span class="d-lbl">Start Offset (Sec)</span><input type="number" class="d-input" id="audioOffset" value="0" min="0" /></div>
+        <div><span class="d-lbl">Volume</span><input type="range" id="audioVol" min="0" max="100" value="85" /></div>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-fx">
+      <div class="d-head"><span>Color Grading & Effects</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-row">
+        <select class="d-select" id="lutSelect">
+          <option value="none">Filter: Normal</option>
+          <option value="pastel">Pastel Anime</option>
+          <option value="golden">Golden Hour</option>
+          <option value="moody">Moody Dark</option>
+          <option value="cyber">Neon Cyber</option>
+          <option value="bw">Classic B&W</option>
+          <option value="vintage">Retro Vintage</option>
+        </select>
+        <select class="d-select" id="scParticles">
+          <option value="sakura">Sakura Petals</option>
+          <option value="bokeh">Soft Bokeh</option>
+          <option value="embers">Fire Embers</option>
+          <option value="rain">Lo-Fi Rain</option>
+          <option value="none">Particles OFF</option>
+        </select>
+      </div>
+      <div class="d-row">
+        <div><span class="d-lbl">Brightness</span><input type="range" id="brightness" min="60" max="140" value="100" /></div>
+        <div><span class="d-lbl">Contrast</span><input type="range" id="contrast" min="60" max="150" value="100" /></div>
+        <div><span class="d-lbl">Vignette</span><input type="range" id="vignette" min="0" max="80" value="20" /></div>
+      </div>
+      <input type="text" class="d-input" id="wmText" value="@ANJANI" placeholder="Watermark" />
+    </div>
+
+    <div class="drawer" id="drawer-code">
+      <div class="d-head"><span>AI JSON Code Swapper</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <textarea class="d-area" id="jsonBox"></textarea>
+      <div class="d-row">
+        <button class="d-btn primary" onclick="applyJSON()">▶ Apply & Play</button>
+        <button class="d-btn" onclick="copyAIPrompt()">Copy AI Prompt</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer-viral">
+      <div class="d-head"><span>Viral Reels Analyzer</span><button class="d-close" onclick="closeDrawers()">Done</button></div>
+      <div class="d-row">
+        <div class="viral-score" id="viralScore">92 / 100</div>
+        <button class="d-btn primary" onclick="copyHashtags()">Copy Hashtags</button>
+      </div>
+      <p id="viralTips" class="viral-tips"></p>
+    </div>
+  </div>
+
+  <!-- MODULAR SCRIPTS -->
+  <script src="presets.js"></script>
+  <script src="engine.js"></script>
+  <script src="editor.js"></script>
+</body>
+          </html>
+            
