@@ -3,87 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CodeReel Studio V7</title>
+  <title>CodeReel Studio V8</title>
   <link rel="stylesheet" href="style.css" />
+  <script>
+    window._lastErr = "None";
+    window.onerror = function(m, u, l) {
+      window._lastErr = m + " (L" + l + ")";
+      var b = document.createElement("div");
+      b.style.cssText = "position:fixed;top:8px;left:8px;right:8px;z-index:99999;background:#dc2626;color:#fff;padding:8px;border-radius:8px;font-size:11px;font-weight:700;";
+      b.textContent = "Error: " + window._lastErr;
+      if (document.body) document.body.appendChild(b);
+    };
+  </script>
 </head>
 <body>
 
   <!-- SPLASH -->
   <div id="splash" onclick="this.style.display='none'">
-    <svg width="82" height="82" viewBox="0 0 120 120" fill="none">
+    <svg width="78" height="78" viewBox="0 0 120 120" fill="none">
       <defs><linearGradient id="g1" x1="15" y1="60" x2="105" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3e8a"/><stop offset="1" stop-color="#00e5c3"/></linearGradient></defs>
       <rect x="16" y="56" width="88" height="8" rx="4" fill="url(#g1)"/>
       <path d="M44 50 L62 24 C70 13 88 18 85 32 L78 50" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
       <path d="M76 70 L58 96 C50 107 32 102 35 88 L42 70" stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
     </svg>
-    <div class="s-txt">Code<span>Reel</span> V7</div>
-    <div class="s-sub">EASY PRO VIDEO STUDIO</div>
+    <div class="s-txt">Code<span>Reel</span> V8</div>
+    <div class="s-sub">CLONE • AUTO-EDIT • STUDIO</div>
   </div>
 
-  <!-- 1. EASY HOME DASHBOARD -->
+  <!-- 1. HOME SCREEN -->
   <div id="homeScreen" class="screen active">
     <div class="top-bar">
       <div class="brand">Code<span>Reel</span></div>
       <div class="top-pills">
-        <button class="pill-ic tap" onclick="openFeedback('bug')">
-          <svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>Report / Idea</span>
-        </button>
-        <button class="pill-ic tap" onclick="openGuide(0)">
-          <svg class="ic-svg ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>
-          <span>Guide</span>
-        </button>
+        <button class="pill-ic cyan tap" id="modePill" onclick="toggleMode()">Easy Mode</button>
+        <button class="pill-ic tap" id="langPill" onclick="toggleLang()">HI / EN</button>
+        <button class="pill-ic tap" onclick="openFeedback('bug')"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+        <button class="pill-ic tap" onclick="openGuide(0)"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></button>
       </div>
     </div>
 
     <div class="home-scroll">
-      <!-- 1-TAP MAGIC WIZARD FOR BEGINNERS -->
-      <div class="magic-card tap" onclick="openMagicModal()">
+      <!-- REFERENCE VIDEO CLONER -->
+      <div class="hero-banner tap" onclick="openClonerModal()">
         <div>
-          <span class="magic-badge">ZERO EFFORT</span>
-          <h2>1-Tap Magic Reel</h2>
-          <p>Photo ya Lyrics daalein—app khud beat, transitions aur effects laga dega</p>
+          <span class="badge" data-t="cloneBadge">AI REFERENCE CLONER</span>
+          <h2 data-t="cloneTitle">Reference Video Clone Karein</h2>
+          <p data-t="cloneDesc">Instagram video upload karein—app cuts pakad kar AI prompts dega aur video edit kar dega</p>
         </div>
-        <svg class="ic-svg ic-lg" style="color:var(--cyan);" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        <svg class="ic-svg ic-lg" style="color:var(--cyan);" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
       </div>
 
       <div class="cta-grid">
+        <div class="cta-card tap" onclick="openSlideshowModal()">
+          <div class="cta-circle"><svg class="ic-svg ic-lg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></div>
+          <div><h3 data-t="autoPhotoTitle">Auto-Fit Photos</h3><p data-t="autoPhotoDesc">Photos chunein, beat edit ready</p></div>
+        </div>
+
         <div class="cta-card tap" onclick="openProjectSheet()">
           <div class="cta-circle"><svg class="ic-svg ic-lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
-          <div><h3>Custom Project</h3><p>Full Timeline Control</p></div>
-        </div>
-        <div class="cta-card tap" onclick="openEditorWithDrawer('code')">
-          <div class="cta-circle"><svg class="ic-svg ic-lg" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
-          <div><h3>Paste DNA / AI</h3><p>Instant Style Code</p></div>
+          <div><h3 data-t="newProjTitle">Blank Studio</h3><p data-t="newProjDesc">Khud se edit karein</p></div>
         </div>
       </div>
 
       <div id="recentDraftsSec" style="display:none;">
-        <div class="sec-title">Saved Drafts</div>
+        <div class="sec-title" data-t="draftsSec">Saved Drafts</div>
         <div class="preset-row" id="recentDrafts"></div>
       </div>
 
       <div>
-        <div class="sec-title">1-Click Templates</div>
+        <div class="sec-title" data-t="tplSec">1-Click Mood Templates</div>
         <div class="preset-row" id="homePresets"></div>
       </div>
     </div>
   </div>
 
-  <!-- 1-TAP MAGIC WIZARD MODAL -->
-  <div id="magicModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
+  <!-- REFERENCE VIDEO CLONER MODAL -->
+  <div id="clonerModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="sheet">
-      <div class="d-head" style="margin-bottom:10px;"><span>1-Tap Magic Video Maker</span><button class="done-btn tap" onclick="document.getElementById('magicModal').classList.remove('open')">Close</button></div>
-      <label class="d-btn tap" style="margin-bottom:10px;" id="magicMediaLbl">Select Photo or Video (Optional)<input type="file" accept="image/*,video/*" hidden onchange="setMagicFile(this)" /></label>
-      <textarea class="s-area" id="magicLyrics" placeholder="Apni Shayari, Lyrics ya Heading likhein (Har line ka alag scene banega)...">SAPNE BADE RAKHO
-MEHNAT KHAMOSHI SE KARO
-KAMYABI SHOR MACHAYEGI</textarea>
-      <select class="s-select" id="magicVibe">
-        <option value="impact">Style: Anime / Gaming Impact</option>
-        <option value="sakura">Style: Soft Aesthetic Pastel</option>
-        <option value="lofi">Style: Midnight Rain Lo-Fi</option>
+      <div class="d-head" style="margin-bottom:10px;"><span>Reference Video Cloner</span><button class="done-btn tap" onclick="document.getElementById('clonerModal').classList.remove('open')">Close</button></div>
+      <label class="d-btn primary tap" style="margin-bottom:9px;" id="refVidLbl">1. Upload Reference Video (Instagram/Reels)<input type="file" accept="video/*" hidden onchange="analyzeRefVideo(this)" /></label>
+      <textarea class="s-area" id="cloneChangeTxt" placeholder="2. Video mein kya badalna hai? (Jaise: Ladke ki jagah anime hero aur baarish wali raat chahiye)"></textarea>
+      <button class="d-btn tap" style="width:100%;margin-bottom:10px;" onclick="generateClonePrompts()">3. Detect Cuts & Generate AI Prompts</button>
+      <div id="cloneScenesList"></div>
+      <button class="btn-full tap" id="buildCloneBtn" style="display:none;" onclick="applyClonedProject()">4. AUTO-EDIT CLONED VIDEO</button>
+    </div>
+  </div>
+
+  <!-- AUTO PHOTO SLIDESHOW MODAL -->
+  <div id="slideModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="sheet">
+      <div class="d-head" style="margin-bottom:10px;"><span>Auto-Fit Photos to Beat</span><button class="done-btn tap" onclick="document.getElementById('slideModal').classList.remove('open')">Close</button></div>
+      <label class="d-btn primary tap" style="margin-bottom:9px;" id="multiPhotoLbl">Select Multiple Photos (2 to 10)<input type="file" accept="image/*" multiple hidden onchange="setSlidePhotos(this)" /></label>
+      <input type="text" class="s-input" id="slideTitleTxt" placeholder="Video Title / Shayari (Optional)" />
+      <select class="s-select" id="slideBeatSel">
+        <option value="phonk">Beat: Phonk Bass Drop</option>
+        <option value="lofi">Beat: Midnight Lo-Fi</option>
+        <option value="piano">Beat: Emotional Piano</option>
       </select>
-      <button class="btn-full tap" onclick="buildMagicReel()">CREATE VIDEO AUTOMATICALLY</button>
+      <button class="btn-full tap" onclick="buildPhotoSlideshow()">CREATE VIDEO AUTOMATICALLY</button>
     </div>
   </div>
 
@@ -101,28 +118,23 @@ KAMYABI SHOR MACHAYEGI</textarea>
     </div>
   </div>
 
-  <!-- 2. CLEAN EDITOR -->
+  <!-- 2. EDITOR SCREEN -->
   <div id="editorScreen" class="screen">
     <div class="ed-top">
       <button class="icon-btn tap" onclick="goHome()"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       <div class="ed-actions">
-        <button class="icon-btn tap" onclick="undo()" title="Undo"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-        <button class="icon-btn tap" onclick="redo()" title="Redo"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
-        <button class="icon-btn tap" id="szBtn" onclick="toggleSafeZone()" title="Reels Safe Zone"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18M15 3v18"/></svg></button>
+        <button class="icon-btn tap" onclick="undo()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <button class="icon-btn tap" id="szBtn" onclick="toggleSafeZone()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18M15 3v18"/></svg></button>
         <button class="pill-btn tap" id="ratioPill" onclick="cycleRatio()">9:16</button>
-        <button class="icon-btn tap" onclick="openFeedback('bug')" title="Report Bug"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
-        <button class="export-btn tap" id="exportBtn" onclick="exportVideo()">Export</button>
+        <button class="pill-btn tap" id="edModePill" onclick="toggleMode()">Easy</button>
+        <button class="export-btn tap" id="exportBtn" onclick="exportVideo()">Save</button>
       </div>
     </div>
 
     <div class="stage">
       <div class="canvas-wrap">
         <canvas id="cv" width="540" height="960"></canvas>
-        <div class="safe-zone" id="safeZone">
-          <span class="sz-tag">REELS / SHORTS SAFE ZONE</span>
-          <div class="sz-right"></div>
-          <div class="sz-bottom"></div>
-        </div>
+        <div class="safe-zone" id="safeZone"><div class="sz-right"></div><div class="sz-bottom"></div></div>
       </div>
     </div>
 
@@ -134,162 +146,132 @@ KAMYABI SHOR MACHAYEGI</textarea>
 
     <div class="timeline">
       <div class="clip-actions">
-        <button class="act-chip tap" onclick="splitScene()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M20 4L8.5 15.5M20 20L8.5 8.5"/></svg><span>Split</span></button>
-        <button class="act-chip tap" onclick="duplicateScene()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
-        <button class="act-chip danger tap" onclick="deleteScene()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Del</span></button>
+        <button class="act-chip tap" onclick="splitScene()"><svg class="ic-svg ic-sm" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M20 4L8.5 15.5M20 20L8.5 8.5"/></svg><span data-t="splitBtn">Split</span></button>
+        <button class="act-chip tap pro-only" onclick="duplicateScene()"><span>Copy</span></button>
+        <button class="act-chip danger tap" onclick="deleteScene()"><span>Del</span></button>
         <span class="save-tag" id="saveStatus">Saved</span>
       </div>
-
       <div class="track-row" id="sceneTrack"></div>
-
       <div class="audio-bar tap" onclick="openDrawer('audio')">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <svg class="ic-svg ic-sm" style="color:var(--cyan);" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-          <span id="audioTrackLbl">+ Add Music (Bass-Reactive)</span>
-        </div>
-        <span id="beatBadge" style="color:var(--pink);font-size:10px;">BASS: AUTO</span>
+        <span id="audioTrackLbl">+ Add Music / Built-in Beat</span>
+        <span style="color:var(--cyan);font-size:10px;">AUTO-BEAT</span>
       </div>
     </div>
 
     <!-- TOOLBAR -->
     <div class="toolbar">
-      <button class="tb-item tap" data-d="edit" onclick="openDrawer('edit')"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M20 4L8.5 15.5M20 20L8.5 8.5"/></svg><span>Trim</span></button>
-      <button class="tb-item tap" data-d="speed" onclick="openDrawer('speed')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.5"/></svg><span>Speed</span></button>
-      <button class="tb-item tap" data-d="anim" onclick="openDrawer('anim')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/><path d="M12 8v8M8 12h8"/></svg><span>Motion</span></button>
-      <button class="tb-item tap" data-d="text" onclick="openDrawer('text')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span>Text</span></button>
-      <button class="tb-item tap" data-d="media" onclick="openDrawer('media')"><svg class="ic-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg><span>Media</span></button>
-      <button class="tb-item tap" data-d="audio" onclick="openDrawer('audio')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Audio</span></button>
-      <button class="tb-item tap" data-d="fx" onclick="openDrawer('fx')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>FX</span></button>
-      <button class="tb-item tap" data-d="code" onclick="openDrawer('code')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg><span>DNA</span></button>
+      <button class="tb-item tap" data-d="media" onclick="openDrawer('media')"><svg class="ic-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg><span data-t="tbMedia">Media</span></button>
+      <button class="tb-item tap" data-d="text" onclick="openDrawer('text')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span data-t="tbText">Text</span></button>
+      <button class="tb-item tap" data-d="audio" onclick="openDrawer('audio')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-t="tbAudio">Music</span></button>
+      <button class="tb-item tap" data-d="speed" onclick="openDrawer('speed')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M4.5 16.5a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/></svg><span data-t="tbSpeed">Speed</span></button>
+      <button class="tb-item tap" data-d="fx" onclick="openDrawer('fx')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/></svg><span data-t="tbStyle">Style</span></button>
+      <button class="tb-item tap pro-only" data-d="edit" onclick="openDrawer('edit')"><svg class="ic-svg" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><path d="M20 4L8.5 15.5"/></svg><span>Trim</span></button>
+      <button class="tb-item tap pro-only" data-d="anim" onclick="openDrawer('anim')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></svg><span>Motion</span></button>
+      <button class="tb-item tap pro-only" data-d="code" onclick="openDrawer('code')"><svg class="ic-svg" viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg><span>DNA</span></button>
     </div>
 
     <!-- DRAWERS -->
-    <div class="drawer" id="drawer-edit">
-      <div class="d-head"><span id="editTitle">Trim Scene (S1)</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div><span class="d-lbl">Duration: <b id="durVal">5.0s</b></span><input type="range" id="trimDur" min="1" max="20" step="0.5" value="5" oninput="updateSceneDur(this.value)" /></div>
-    </div>
-
-    <div class="drawer" id="drawer-speed">
-      <div class="d-head"><span>Slow-Mo & Speed</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div><span class="d-lbl">Speed: <b id="speedVal">1.0x</b></span><input type="range" id="speedSlider" min="0.25" max="3.0" step="0.25" value="1.0" oninput="updateSpeed(this.value)" /></div>
+    <div class="drawer" id="drawer-media">
+      <div class="d-head"><span id="mediaTitle">Replace Photo / Video (S1)</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <button class="d-btn tap" onclick="updateSpeed(0.25)">0.25x</button>
-        <button class="d-btn tap" onclick="updateSpeed(0.5)">0.5x Slow</button>
-        <button class="d-btn primary tap" onclick="updateSpeed(1.0)">1.0x</button>
-        <button class="d-btn tap" onclick="updateSpeed(2.0)">2.0x Fast</button>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-anim">
-      <div class="d-head"><span>Motion, Curve & Impact Frame</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <div><span class="d-lbl">Camera Motion</span><select class="d-select" id="scAnim" onchange="updateAnimTrans()"><option value="breathing">Handheld Breathing</option><option value="parallax">3D Parallax</option><option value="zoom_in">Zoom In</option><option value="zoom_out">Zoom Out</option><option value="none">Static 2D</option></select></div>
-        <div><span class="d-lbl">Curve</span><select class="d-select" id="scEase" onchange="updateAnimTrans()"><option value="easeInOut">Ease In-Out</option><option value="bounce">Spring Bounce</option><option value="linear">Linear</option></select></div>
-        <div><span class="d-lbl">Transition</span><select class="d-select" id="scTrans" onchange="updateAnimTrans()"><option value="impact">Anime Impact Frame</option><option value="flash">White Flash</option><option value="fade">Fade Black</option><option value="shake">Beat Shake</option><option value="none">Cut</option></select></div>
+        <label class="d-btn primary tap">Upload Photo / Video<input type="file" accept="image/*,video/*" hidden onchange="uploadMedia(this,'bg')" /></label>
+        <select class="s-select" style="margin:0;" id="builtInBg" onchange="setBuiltInBg(this.value)">
+          <option value="none">Built-in BG: Gradient</option>
+          <option value="neon">Neon Cyber Grid</option>
+          <option value="sunset">Golden Sunset</option>
+        </select>
       </div>
     </div>
 
     <div class="drawer" id="drawer-text">
-      <div class="d-head"><span>Text & Auto-Lyric Splitter</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>Text & Watermark</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <input type="text" class="s-input" style="margin:0;" id="scText" placeholder="Heading" oninput="updateSceneText()" />
+        <input type="text" class="s-input" style="margin:0;" id="scText" placeholder="Main Text" oninput="updateSceneText()" />
         <input type="text" class="s-input" style="margin:0;" id="scSub" placeholder="Subtitle" oninput="updateSceneText()" />
       </div>
-      <div class="d-row">
-        <select class="s-select" style="margin:0;" id="scKinetic" onchange="updateSceneText()"><option value="pop">Anim: Word Pop</option><option value="type">Anim: Typewriter</option><option value="fade">Anim: Smooth Fade</option></select>
-        <button class="d-btn primary tap" onclick="openMagicModal()">Auto-Split Lyrics</button>
-      </div>
-    </div>
-
-    <div class="drawer" id="drawer-media">
-      <div class="d-head"><span id="mediaTitle">Media & Auto Blur Fit</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <div class="d-row">
-        <label class="d-btn primary tap">Upload BG / Video<input type="file" accept="image/*,video/*" hidden onchange="uploadMedia(this,'bg')" /></label>
-        <label class="d-btn tap">Upload Character<input type="file" accept="image/*,video/*" hidden onchange="uploadMedia(this,'char')" /></label>
-      </div>
-      <div class="d-row">
-        <button class="d-btn tap" id="blurBgBtn" onclick="toggleBlurBg()">Blur BG Fill: ON</button>
-        <input type="text" class="s-input" style="margin:0;" id="wmText" value="@ANJANI" placeholder="Watermark" oninput="updateFX()" />
-      </div>
+      <input type="text" class="s-input" style="margin:0;" id="wmText" value="@ANJANI" placeholder="Watermark" oninput="updateFX()" />
     </div>
 
     <div class="drawer" id="drawer-audio">
-      <div class="d-head"><span>Music & Bass-Reactive Sync</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>Music & Free Built-in Beats</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <label class="d-btn primary tap">Upload MP3 / Video<input type="file" accept="audio/*,video/*" hidden onchange="uploadAudio(this)" /></label>
-        <button class="d-btn tap" id="bassBtn" onclick="toggleBassReact()">Bass React: ON</button>
+        <label class="d-btn primary tap">Phone MP3<input type="file" accept="audio/*,video/*" hidden onchange="uploadAudio(this)" /></label>
+        <select class="s-select" style="margin:0;" id="freeBeatSel" onchange="setBuiltInBeat(this.value)">
+          <option value="none">Free Beat: OFF</option>
+          <option value="phonk">Phonk Bass Drop</option>
+          <option value="lofi">Lo-Fi Chill</option>
+          <option value="piano">Sad Piano</option>
+        </select>
       </div>
+    </div>
+
+    <div class="drawer" id="drawer-speed">
+      <div class="d-head"><span>Slow-Mo & Fast Speed</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <input type="number" class="s-input" style="margin:0;" id="audioOffset" value="0" min="0" placeholder="Start Sec" />
-        <input type="range" id="audioVol" min="0" max="100" value="85" oninput="setAudioVol(this.value)" />
+        <button class="d-btn tap" onclick="updateSpeed(0.5)">0.5x Slow</button>
+        <button class="d-btn primary tap" onclick="updateSpeed(1.0)">1.0x Normal</button>
+        <button class="d-btn tap" onclick="updateSpeed(1.5)">1.5x Fast</button>
+        <button class="d-btn tap" onclick="updateSpeed(2.0)">2.0x</button>
       </div>
     </div>
 
     <div class="drawer" id="drawer-fx">
-      <div class="d-head"><span>Filters, RGB Glitch & Particles</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
+      <div class="d-head"><span>Look & Particles</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
       <div class="d-row">
-        <select class="s-select" style="margin:0;" id="lutSelect" onchange="updateFX()"><option value="none">Filter: Normal</option><option value="pastel">Pastel Anime</option><option value="golden">Golden Hour</option><option value="moody">Moody Dark</option><option value="cyber">Neon Cyber</option><option value="bw">B&W</option></select>
-        <select class="s-select" style="margin:0;" id="scParticles" onchange="updateFX()"><option value="sakura">Sakura</option><option value="bokeh">Bokeh</option><option value="embers">Embers</option><option value="none">No Particles</option></select>
+        <select class="s-select" style="margin:0;" id="lutSelect" onchange="updateFX()"><option value="none">Look: Clean</option><option value="pastel">Pastel Anime</option><option value="golden">Golden Hour</option><option value="moody">Sad Moody</option><option value="cyber">Neon Cyber</option></select>
+        <select class="s-select" style="margin:0;" id="scParticles" onchange="updateFX()"><option value="sakura">Sakura</option><option value="bokeh">Bokeh</option><option value="embers">Embers</option><option value="none">Off</option></select>
       </div>
-      <button class="d-btn tap" id="rgbBtn" onclick="toggleRgbSplit()">RGB Chromatic Glitch: OFF</button>
+    </div>
+
+    <div class="drawer" id="drawer-edit">
+      <div class="d-head"><span id="editTitle">Trim Duration</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
+      <input type="range" id="trimDur" min="1" max="15" step="0.5" value="4" oninput="updateSceneDur(this.value)" />
+    </div>
+
+    <div class="drawer" id="drawer-anim">
+      <div class="d-head"><span>Camera & Transition</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
+      <div class="d-row">
+        <select class="s-select" style="margin:0;" id="scAnim" onchange="updateAnimTrans()"><option value="breathing">Breathing</option><option value="zoom_in">Zoom In</option><option value="none">Static</option></select>
+        <select class="s-select" style="margin:0;" id="scTrans" onchange="updateAnimTrans()"><option value="impact">Impact Frame</option><option value="flash">White Flash</option><option value="fade">Fade</option><option value="none">Cut</option></select>
+      </div>
     </div>
 
     <div class="drawer" id="drawer-code">
-      <div class="d-head"><span>Preset DNA & AI JSON</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
-      <textarea class="s-area" style="font-family:monospace;font-size:11px;" id="jsonBox" placeholder="Paste CRDNA:... or JSON here"></textarea>
-      <div class="d-row">
-        <button class="d-btn primary tap" onclick="applyJSON()">Apply Code</button>
-        <button class="d-btn tap" onclick="copyDNA()">Copy Preset DNA</button>
-      </div>
+      <div class="d-head"><span>Preset DNA Code</span><button class="done-btn tap" onclick="closeDrawers()">Done</button></div>
+      <textarea class="s-area" style="font-family:monospace;font-size:10px;" id="jsonBox"></textarea>
+      <div class="d-row"><button class="d-btn primary tap" onclick="applyJSON()">Apply</button><button class="d-btn tap" onclick="copyDNA()">Copy DNA</button></div>
     </div>
   </div>
 
-  <!-- GUIDE MODAL -->
+  <!-- GUIDE & FEEDBACK MODALS -->
   <div id="guideModal" class="modal-bg center" onclick="if(event.target===this) closeGuide()">
     <div class="sheet" style="text-align:center;">
-      <div class="guide-icon-box" id="gIcon"></div>
-      <div style="font-size:10px;font-weight:800;color:var(--cyan);margin-bottom:4px;" id="gStep">STEP 1 OF 4</div>
+      <div style="font-size:10px;font-weight:800;color:var(--cyan);margin-bottom:4px;" id="gStep">STEP 1 OF 3</div>
       <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;" id="gTitle">Welcome</h3>
-      <p style="font-size:12px;color:var(--muted);line-height:1.5;min-height:54px;" id="gDesc"></p>
-      <div class="d-row" style="margin-top:14px;">
-        <button class="d-btn tap" id="gPrev" onclick="stepGuide(-1)">Prev</button>
-        <button class="d-btn primary tap" id="gNext" onclick="stepGuide(1)">Next</button>
-      </div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.5;min-height:50px;" id="gDesc"></p>
+      <div class="d-row" style="margin-top:12px;"><button class="d-btn tap" id="gPrev" onclick="stepGuide(-1)">Prev</button><button class="d-btn primary tap" id="gNext" onclick="stepGuide(1)">Next</button></div>
     </div>
   </div>
 
-  <!-- BUG REPORT & SUGGESTION MODAL -->
   <div id="fbModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="sheet">
-      <div class="d-head" style="margin-bottom:10px;"><span>User Feedback & Bug Report</span><button class="done-btn tap" onclick="document.getElementById('fbModal').classList.remove('open')">Close</button></div>
-      <div class="tab-bar">
-        <div class="tab-btn active" id="tabBug" onclick="setFbType('bug')">Report a Bug</div>
-        <div class="tab-btn" id="tabIdea" onclick="setFbType('idea')">Give Suggestion</div>
-      </div>
-      <input type="text" class="s-input" id="fbUser" placeholder="Aapka Naam (Optional)" />
-      <textarea class="s-area" id="fbText" placeholder="Yahan likhein ki kya problem aa rahi hai ya aap kaun sa naya feature chahte hain..."></textarea>
-      <div class="d-row">
-        <button class="d-btn tap" onclick="submitFeedback('copy')">Save & Copy</button>
-        <button class="d-btn primary tap" onclick="submitFeedback('wa')">Send on WhatsApp</button>
-      </div>
+      <div class="d-head" style="margin-bottom:9px;"><span>Report Bug / Give Suggestion</span><button class="done-btn tap" onclick="document.getElementById('fbModal').classList.remove('open')">Close</button></div>
+      <div class="tab-bar"><div class="tab-btn active" id="tabBug" onclick="setFbType('bug')">Bug Report</div><div class="tab-btn" id="tabIdea" onclick="setFbType('idea')">Suggestion</div></div>
+      <textarea class="s-area" id="fbText" placeholder="Apna sujhav ya problem yahan likhein..."></textarea>
+      <div class="d-row"><button class="d-btn tap" onclick="submitFeedback('copy')">Save & Copy</button><button class="d-btn primary tap" onclick="submitFeedback('wa')">Send WhatsApp</button></div>
     </div>
   </div>
 
-  <!-- SHARE EXPORT MODAL -->
   <div id="shareModal" class="modal-bg center" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="sheet" style="text-align:center;">
-      <div class="guide-icon-box"><svg class="ic-svg ic-lg" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-      <h3 style="font-size:17px;font-weight:900;margin-bottom:6px;">Video + Audio Ready</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Video render ho gaya hai. Phone mein save karein ya seedha share karein.</p>
-      <div class="d-row">
-        <button class="d-btn tap" onclick="downloadLastExport()">Save File</button>
-        <button class="d-btn primary tap" onclick="shareLastExport()">Share Video</button>
-      </div>
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:6px;">Video Ready</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Video ban gaya hai. Save karein ya share karein.</p>
+      <div class="d-row"><button class="d-btn tap" onclick="downloadLastExport()">Save File</button><button class="d-btn primary tap" onclick="shareLastExport()">Share</button></div>
     </div>
   </div>
 
-  <script src="fx-audio.js"></script>
-  <script src="app.js"></script>
+  <script src="cloner.js"></script>
+  <script src="studio.js"></script>
 </body>
-  </html>
-            
+                                                                                                                                                                                                  </html>
+    
